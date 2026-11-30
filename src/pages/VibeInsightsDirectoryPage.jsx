@@ -11,6 +11,7 @@ import {
   Lock,
 } from 'lucide-react';
 import { LONDON_10_STUDY_META, LONDON_10_HOTELS } from '../data/london10StudyData';
+import { LONDON_SIX_AREAS_LIST } from '../data/londonSixAreasRegistryData';
 import './VibeInsights.css';
 
 /**
@@ -77,6 +78,32 @@ const B2B_SECTORS = [
     categoryTitle: 'City & Area Vibe Reports',
     icon: MapPin,
     subcategories: [
+      {
+        id: 'london-6-areas-canonical-signatures',
+        subcategoryLabel: 'London 6-Neighbourhood Expansion • Verified Vibe Signatures (Powering TravelVRSE)',
+        code: 'AV-SIG-2026-LON-01..06',
+        date: 'Nov 2026',
+        title:
+          'London 6-Neighbourhood Canonical Vibe Signature Registry: South Bank, Richmond, Fulham Pier & Putney, Borough & Bermondsey, Soho & Shoreditch',
+        summary:
+          'AtmosVibe is the canonical sensory intelligence and verification standard powering TravelVRSE (The Vibe-First Travel Guide). Select any of the 6 audited London neighbourhoods below to inspect its 6-Axis Sensory Supply Signature, zero-chain dispersion corridors, non-bookable local moment checklist, and curated boutique stays:',
+        status: '6 London Hubs Live',
+        statusType: 'live',
+        href: '/signatures/london/south-bank',
+        metaPills: [
+          '6-Axis Sensory Supply Vector',
+          'Pre-Stay Demand & Dispersion Intelligence',
+          'Non-Bookable Vibe Checklists',
+          'Synced with TravelVRSE',
+        ],
+        areaQuickLinks: LONDON_SIX_AREAS_LIST.map((a) => ({
+          label: `${a.cityName} (${a.postcode})`,
+          score: a.compositeVibeScore,
+          indie: `${a.independentRatioPct}% Indie`,
+          href: `/signatures/london/${a.slug}`,
+          travelvrseUrl: a.travelvrseHubUrl,
+        })),
+      },
       {
         id: 'richmond-set-jetting-study',
         subcategoryLabel: 'Richmond-upon-Thames (TW9 / TW10) • 3-LLM Benchmark & Canonical Vibe Registry',
@@ -407,6 +434,27 @@ export default function VibeInsightsDirectoryPage() {
                                   <span className="vi-hotel-chip-score">{ql.score}</span>
                                   <span style={{ color: '#64748b', fontSize: '10px' }}>
                                     / OTA {ql.ota}
+                                  </span>
+                                </Link>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Clickable 6-Area London Signature Chips inside Category 03 */}
+                          {sub.areaQuickLinks && (
+                            <div className="vi-quick-links-grid">
+                              {sub.areaQuickLinks.map((al) => (
+                                <Link
+                                  key={al.label}
+                                  to={al.href}
+                                  className="vi-hotel-chip"
+                                  title={`Open ${al.label} Verified Vibe Signature (${al.score}/100)`}
+                                >
+                                  <MapPin size={11} style={{ color: '#00e5ff' }} />
+                                  <span>{al.label}</span>
+                                  <span className="vi-hotel-chip-score">{al.score}</span>
+                                  <span style={{ color: '#34d399', fontSize: '10px', fontWeight: 700 }}>
+                                    • {al.indie}
                                   </span>
                                 </Link>
                               ))}

@@ -29,6 +29,12 @@
     { "source": "/vibe-insights/london-richmond-registry", "destination": "/registry/london-richmond/index.html" },
     { "source": "/registry/london-richmond", "destination": "/registry/london-richmond/index.html" },
     { "source": "/london/richmond", "destination": "/london/richmond/index.html" },
+    { "source": "/signatures/london/south-bank", "destination": "/signatures/london/south-bank/index.html" },
+    { "source": "/signatures/london/richmond", "destination": "/signatures/london/richmond/index.html" },
+    { "source": "/signatures/london/fulham-putney", "destination": "/signatures/london/fulham-putney/index.html" },
+    { "source": "/signatures/london/borough-bermondsey", "destination": "/signatures/london/borough-bermondsey/index.html" },
+    { "source": "/signatures/london/soho", "destination": "/signatures/london/soho/index.html" },
+    { "source": "/signatures/london/shoreditch", "destination": "/signatures/london/shoreditch/index.html" },
     { "source": "/methodology", "destination": "/methodology/index.html" },
     { "source": "/research/london-boutique-ota-gap", "destination": "/vibe-insights/london-boutique-ota-gap/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }

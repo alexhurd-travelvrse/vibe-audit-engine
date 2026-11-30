@@ -21,6 +21,7 @@ import VibeInsightsPage from './pages/VibeInsightsPage';
 import LocalDestinationStudyPage from './pages/LocalDestinationStudyPage';
 import SouthBankRegistryPage from './pages/SouthBankRegistryPage';
 import RichmondStudyRegistryPage from './pages/RichmondStudyRegistryPage';
+import LondonAreaSignaturePage from './pages/LondonAreaSignaturePage';
 import MethodologyPage from './pages/MethodologyPage';
 import VibeInsightsDirectoryPage from './pages/VibeInsightsDirectoryPage';
 import B2BLeadGenOnboarding from './B2BLeadGenOnboarding';
@@ -242,6 +243,13 @@ const RichmondStudyRegistryRoutePage = () => (
   </Layout>
 );
 
+const LondonAreaSignatureRoutePage = () => (
+  <Layout>
+    <LondonAreaSignaturePage />
+    <Footer />
+  </Layout>
+);
+
 const MethodologyRoutePage = () => (
   <Layout>
     <MethodologyPage />
@@ -267,6 +275,9 @@ const App = () => {
           <Route path="/vibe-insights/london-richmond-registry" element={<RichmondStudyRegistryRoutePage />} />
           <Route path="/registry/london-richmond" element={<RichmondStudyRegistryRoutePage />} />
           <Route path="/london/richmond" element={<RichmondStudyRegistryRoutePage />} />
+          <Route path="/signatures/london/:slug" element={<LondonAreaSignatureRoutePage />} />
+          <Route path="/registry/london-:slug" element={<LondonAreaSignatureRoutePage />} />
+          <Route path="/london/:slug" element={<LondonAreaSignatureRoutePage />} />
           <Route path="/methodology" element={<MethodologyRoutePage />} />
           <Route path="/vibe-insights/:slug" element={<VibeInsightsRoutePage />} />
           <Route path="/research/:slug" element={<VibeInsightsRoutePage />} />

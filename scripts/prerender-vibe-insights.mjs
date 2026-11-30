@@ -21,6 +21,12 @@ import {
   RICHMOND_24HR_BLUEPRINT,
   buildRichmondRegistryJsonLd,
 } from '../src/data/richmondRegistryData.js';
+import {
+  ATMOSVIBE_SIX_AXES,
+  LONDON_SIX_AREAS_REGISTRY,
+  LONDON_SIX_AREAS_LIST,
+  buildLondonAreaSignatureJsonLd,
+} from '../src/data/londonSixAreasRegistryData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -617,6 +623,96 @@ function runPrerender() {
   writeDataset('london-10-ota-benchmark.json', london10DatasetJson);
   writeDataset('london-south-bank-registry.json', southBankDatasetJson);
   writeDataset('london-richmond-llm-benchmark.json', richmondDatasetJson);
+  writeDataset('london-6-neighbourhoods-registry.json', {
+    schemaVersion: '2026.11',
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    publisher: {
+      name: 'AtmosVibe Hospitality & Destination Intelligence',
+      url: 'https://www.atmosvibe.io',
+      methodologyUrl: 'https://www.atmosvibe.io/methodology',
+      powersConsumerGuide: 'https://www.travelvrse.com',
+    },
+    axes: ATMOSVIBE_SIX_AXES,
+    neighbourhoods: LONDON_SIX_AREAS_REGISTRY,
+  });
+
+  // 7B. Pre-render All 6 Canonical London Neighbourhood Signature Pages (/signatures/london/:slug)
+  for (const area of LONDON_SIX_AREAS_LIST) {
+    const axesHtml = ATMOSVIBE_SIX_AXES.map(
+      (ax) =>
+        `<li><strong>${escapeHtml(ax.label)} (${area.supplySignature[ax.key]}/100 Supply vs. ${area.illustrativeBenchmark.demandVector[ax.key]}/100 Pre-Stay Demand):</strong> ${escapeHtml(ax.lowLabel)} &rarr; ${escapeHtml(ax.highLabel)}</li>`
+    ).join('\n');
+
+    const staysHtml = area.stays
+      .map(
+        (s) =>
+          `<article><h3>${escapeHtml(s.name)} (${s.vibeScore}/100 Vibe • From £${s.indicativeRate}/nt)</h3><p><strong>Best For:</strong> ${escapeHtml(s.bestFor)} | <strong>Timed Walk:</strong> ${escapeHtml(s.walkability)}</p><p><strong>Love this if:</strong> ${escapeHtml(s.loveThisIf)} | <strong>Good to know:</strong> ${escapeHtml(s.avoidThisIf)}</p></article>`
+      )
+      .join('\n');
+
+    const checklistHtml = area.checklist
+      .map(
+        (c) =>
+          `<li><strong>${escapeHtml(c.title)} (${escapeHtml(c.slot)} • ${escapeHtml(c.timeWindow)} • ${escapeHtml(c.walkFromAnchor)}):</strong> ${escapeHtml(c.why)}</li>`
+      )
+      .join('\n');
+
+    const gemsHtml = area.gems
+      .map(
+        (g) =>
+          `<li><strong>${escapeHtml(g.name)} (${g.vibeScore}/100 Vibe • ${escapeHtml(g.walkTime)}):</strong> ${escapeHtml(g.desc)}</li>`
+      )
+      .join('\n');
+
+    const faqsHtml = area.faqs
+      .map((f) => `<article><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></article>`)
+      .join('\n');
+
+    const areaStaticHtml = `
+      <div class="vibe-insights-static-prerender">
+        <article>
+          <header>
+            <p>ATMOSVIBE VERIFIED VIBE SIGNATURE • ${escapeHtml(area.registryCode)} • AUDITED ${escapeHtml(area.lastFieldAudit)}</p>
+            <h1>${escapeHtml(area.fullTitle)}: Verified 6-Axis Sensory Signature, Dispersion &amp; Stay Registry</h1>
+            <p>${escapeHtml(area.tagline)} AtmosVibe is the canonical sensory intelligence and verification standard powering <a href="${escapeHtml(area.travelvrseHubUrl)}">TravelVRSE (${escapeHtml(area.cityName)} Guide)</a> and the <a href="${escapeHtml(area.travelvrseVibeMatchUrl)}">20-Second ${escapeHtml(area.cityName)} Vibe Match</a>.</p>
+          </header>
+          <section>
+            <h2>6-Axis Sensory Supply Signature vs. 30-Day Pre-Stay Demand Benchmark</h2>
+            <ul>${axesHtml}</ul>
+          </section>
+          <section>
+            <h2>Audited ${escapeHtml(area.cityName)} Boutique Stays &amp; Honest Fit Trade-Offs</h2>
+            ${staysHtml}
+          </section>
+          <section>
+            <h2>Non-Bookable Vibe Checklist (Time-Anchored Free Local Moments)</h2>
+            <ul>${checklistHtml}</ul>
+          </section>
+          <section>
+            <h2>Verified Independent Local Gems in ${escapeHtml(area.fullTitle)}</h2>
+            <ul>${gemsHtml}</ul>
+          </section>
+          <section>
+            <h2>${escapeHtml(area.cityName)} Insider FAQ</h2>
+            ${faqsHtml}
+          </section>
+        </article>
+      </div>
+    `.trim();
+
+    const sigPageHtml = injectRoutePage({
+      baseHtml,
+      title: `${area.fullTitle} Verified Vibe Signature & Sensory Registry (${area.registryCode}) | AtmosVibe`,
+      description: `${area.tagline} Verified 6-axis sensory signature (${area.compositeVibeScore}/100), zero-chain dispersion corridors, boutique stays and non-bookable vibe checklist powering TravelVRSE.`,
+      canonicalUrl: area.canonicalSignatureUrl,
+      jsonLdObject: buildLondonAreaSignatureJsonLd(area.slug),
+      staticRootHtml: areaStaticHtml,
+    });
+
+    const sigOutDir = path.join(distDir, 'signatures', 'london', area.slug);
+    fs.mkdirSync(sigOutDir, { recursive: true });
+    fs.writeFileSync(path.join(sigOutDir, 'index.html'), sigPageHtml, 'utf-8');
+  }
 
   // 8. Generate /llms.txt and /llms-full.txt for AI Search Crawlers (Perplexity, ChatGPT Search, Claude, Gemini)
   const llmsTxt = `# AtmosVibe — Canonical Hospitality & Destination Vibe Intelligence Registry
@@ -629,14 +725,17 @@ function runPrerender() {
 - [Study #02 — The "Walled Garden" Local Destination Blind Spot (AV-RES-2026-LON-DEST)](https://www.atmosvibe.io/vibe-insights/london-local-destination-gap): Why London’s top 10 lifestyle hotels score 88.4/100 at promoting their own internal bars and rooftops online, yet drop to 45.5/100 (-42.9 pt gap) at connecting guests to their walkable local neighbourhood — and show destination context in only 16% of OTA Hero slots.
 - [Study #03 — Can ChatGPT Plan a Vibey Trip? 3-LLM Screen-Tourism Benchmark on Ted Lasso’s Richmond (AV-RES-2026-LON-TW9)](https://www.atmosvibe.io/vibe-insights/richmond-set-jetting-study): Empirical benchmark testing ChatGPT, Google Gemini, and Perplexity on Richmond-upon-Thames (TW9). All 3/3 LLMs send visitors to the exact same 250m filming checklist (28 The Green and 3.5m-wide Paved Court) while 2/3 send visitors 14 miles away to Selhurst Park (SE25) — and 0/3 mention walking 60 metres across the Green to The Coach & Horses (29 The Green, 94.8/100 Vibe) or the 1.2 km Thames Path walk to Petersham Meadows (95.8/100 Vibe).
 
-## Canonical District & Neighbourhood Vibe Signature Registries
+## Canonical District & Neighbourhood Vibe Signature Registries (6 London Areas Powering TravelVRSE)
 
-- [London South Bank (SE1) Canonical Vibe Signature Registry (AV-REG-2026-LON-SE1)](https://www.atmosvibe.io/registry/london-south-bank): Verified 8-Signal Vibe Signatures for South Bank (91.3/100 Destination Vibe, 97.2/100 Walkability, 76% Zero-Chain Independent Ratio), 3 audited boutique hotels (Sea Containers London, Bankside Hotel, The Hoxton Southwark), and 6 verified local gems (Gabriel’s Wharf, BFI Mediatheque, Tate Modern, Borough Market, Waterloo Book Market, Leake Street Arches).
-- [Richmond-upon-Thames (TW9 / TW10) Canonical Vibe Signature Registry (AV-REG-2026-LON-TW9)](https://www.atmosvibe.io/registry/london-richmond): Verified 8-Signal Vibe Signatures for Richmond-upon-Thames (94.2/100 Destination Vibe, 96.4/100 Walkability, 82% Independent Village Core), 6 audited local spots (The Coach & Horses, 11 Paved Court, 28 The Green & K6 Phone Boxes, Richmond Green & 1501 Palace Gatehouse, Richmond Riverside Promenade, Petersham Meadows & Nurseries), and 3 audited boutique hotels (Bingham Riverhouse, The Petersham, Harbour Hotel Richmond).
-- [AtmosVibe 8-Signal Verification & Multi-Channel Methodology (AV-METH-2026-V2)](https://www.atmosvibe.io/methodology): Full technical specification of the 8 Verified Vibe & Experience Signals (90%+ Fact vs. Opinion), the 4-Score Multi-Channel Discoverability Benchmark, and UK CMA / DMCC Act editorial independence standards.
+${LONDON_SIX_AREAS_LIST.map(
+  (a) =>
+    `- [${a.fullTitle} Verified Vibe Signature (${a.registryCode})](${a.canonicalSignatureUrl}): ${a.compositeVibeScore}/100 Composite Vibe, ${a.independentRatioPct}% Independent Venue Ratio, ${a.illustrativeBenchmark.spatialDispersionPct}% Spatial Dispersion Rate. Synced bi-directionally with [TravelVRSE ${a.cityName} Guide](${a.travelvrseHubUrl}) and [20-Sec ${a.cityName} Vibe Match](${a.travelvrseVibeMatchUrl}).`
+).join('\n')}
+- [AtmosVibe 8-Signal Verification & Multi-Channel Methodology (AV-METH-2026-V2)](https://www.atmosvibe.io/methodology): Full technical specification of the 8 Verified Vibe & Experience Signals (90%+ Fact vs. Opinion), the 6-Axis Sensory Supply Vector, the 4-Score Multi-Channel Discoverability Benchmark, and UK CMA / DMCC Act editorial independence standards.
 
 ## Machine-Readable JSON Datasets (CC-BY 4.0 Open Citation)
 
+- [London 6-Neighbourhood Canonical Vibe Signature Registry JSON](https://www.atmosvibe.io/datasets/london-6-neighbourhoods-registry.json)
 - [London 10 Boutique Hotel Multi-Channel & OTA Top-5 Benchmark JSON](https://www.atmosvibe.io/datasets/london-10-ota-benchmark.json)
 - [London South Bank (SE1) Canonical Vibe Registry JSON](https://www.atmosvibe.io/datasets/london-south-bank-registry.json)
 - [Richmond-upon-Thames (TW9) 3-LLM Benchmark & Canonical Vibe Registry JSON](https://www.atmosvibe.io/datasets/london-richmond-llm-benchmark.json)
