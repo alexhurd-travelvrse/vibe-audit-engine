@@ -29,13 +29,13 @@ Alex Hurd writes as a **seasoned product and commercial operator** who has built
 
 ## 2. The 6 Golden Rules of Alex's Voice
 
-### Rule 1 (Non-Negotiable): 100% Backed-Up, Verifiable Facts Only — Zero Invented Claims
-* **NEVER invent or estimate unverified percentages, dwell times, or behavioural statistics** (e.g. never write *"85% of fans leave within 45 minutes"* or *"7 in 10 visitors turn back"* unless citing an actual published study or a reproducible test).
-* Readers and hospitality operators instantly spot made-up numbers, and one unbacked claim ruins the credibility of the entire piece.
-* **Only use facts from three 100% verifiable sources:**
-  1. **Named, published industry research:** e.g. *Expedia Group Unpack* (53% of global travellers and 81% of Gen Z/Millennials say TV shows and films inspire their travel plans; two-thirds say streaming series have influenced a trip), *VisitBritain* (over 90% of potential international UK visitors want to visit film/TV locations; 53% of recent UK visitors visited a screen location), *Phocuswright / Skift / Booking Holdings* filings.
-  2. **Reproducible product/AI benchmarks anyone can verify in 10 seconds:** e.g. what ChatGPT, Google Gemini, and Perplexity *actually* output when you ask them to plan a trip (such as all 3 leading with *The Prince's Head* and *11 Paved Court*, 0 out of 3 mentioning *The Coach & Horses* 60 metres away on the same Green, or LLMs sending Richmond visitors to *Selhurst Park* 14 miles away in South Norwood).
-  3. **Direct, verifiable physical and digital measurements:** e.g. our audited Booking.com Top-5 Hero photo counts across 10 named London hotels (35 of 50 slots showing beds/bathrooms/utility), or real Google Maps / Ordnance Survey walking distances (`60 metres` across Richmond Green from `28 The Green` to `29 The Green`, `3.5-metre` width of Paved Court, `15-minute` flat towpath walk to Petersham Meadows).
+### Rule 1 (Non-Negotiable): 100% Backed-Up, Verifiable Facts Only — Show Our Research, Never Speculate
+* **NEVER invent or estimate unverified percentages, dwell times, or behavioural statistics** (e.g. never write *"85% of fans leave within 45 minutes"* or *"80% of city footfall squeezes into 200m"* unless citing an actual named study).
+* **NEVER make sweeping technical claims or assumptions about how LLMs rank or ignore things internally.** Do not lecture readers on "how AI works" with unverified generalisations.
+* **Show our detailed, on-the-ground research and suggest Vibe Signatures as a practical solution.** Let the field data speak for itself: exact measured walking times and distances, real postcodes, named independent venues, quiet time windows, and audited hotel/neighbourhood comparisons.
+* **Only use facts from two 100% verifiable sources:**
+  1. **Named, published industry research** (only when directly relevant and cited by name, e.g. *Expedia Group Unpack*, *VisitBritain*).
+  2. **Our own direct, verifiable physical and digital field audits:** e.g. audited Booking.com Top-5 Hero photo counts across 10 named London hotels (35 of 50 slots showing beds/bathrooms/utility), or real measured walking distances (`60 metres` across Richmond Green from `28 The Green` to `29 The Green`, `30 seconds / 40 metres` from Borough Market to Southwark Cathedral courtyard, `6 minutes / 450 metres` east to Bermondsey Street and White Cube, `10 minutes / 800 metres` east to Maltby Street Ropewalk).
 
 ### Rule 2: Relatable Human Reality Over Technical Jargon
 * **Never use lab or acoustic jargon** that normal people don't use in conversation.
