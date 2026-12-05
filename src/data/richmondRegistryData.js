@@ -558,8 +558,19 @@ export function buildRichmondRegistryJsonLd() {
         ],
         creator: {
           '@type': 'Organization',
+          '@id': 'https://atmosvibe.io/#organization',
           name: 'AtmosVibe',
           url: ATMOSVIBE_ORIGIN,
+        },
+        subjectOf: {
+          '@type': 'WebPage',
+          name: 'TravelVRSE Consumer Guide — Richmond, London',
+          url: RICHMOND_URLS.travelvrseRichmondHub,
+          publisher: {
+            '@type': 'Organization',
+            name: 'TravelVRSE',
+            url: TRAVELVRSE_ORIGIN,
+          },
         },
         variableMeasured: [
           '3-LLM Recommendation Overlap (ChatGPT, Google Gemini, Perplexity AI)',
@@ -576,9 +587,13 @@ export function buildRichmondRegistryJsonLd() {
           'Verified Vibe Signature for Richmond-upon-Thames (TW9 / TW10): 94.2/100 Composite Vibe, 96.4/100 Walkability, 82% Independent Venue Ratio, uniting iconic Richmond Green landmarks and The Coach & Horses (29 The Green) with Thames towpath walks and riverside boutique hotels.',
         url: RICHMOND_URLS.registryCanonical,
         sameAs: [
-          RICHMOND_URLS.travelvrseRichmondHub,
           'https://www.wikidata.org/wiki/Q228894',
         ],
+        subjectOf: {
+          '@type': 'WebPage',
+          name: 'TravelVRSE Consumer Guide — Richmond, London',
+          url: RICHMOND_URLS.travelvrseRichmondHub,
+        },
         isBasedOn: { '@id': `${RICHMOND_URLS.registryCanonical}#dataset` },
         geo: {
           '@type': 'GeoCoordinates',
@@ -616,7 +631,10 @@ export function buildRichmondRegistryJsonLd() {
         name: h.name,
         description: `${h.bestFor}. Love this if: ${h.loveThisIf} Avoid this if: ${h.avoidThisIf}`,
         url: h.officialUrl,
-        sameAs: [h.officialUrl, h.travelvrseHubUrl].filter(Boolean),
+        sameAs: [h.officialUrl].filter(Boolean),
+        subjectOf: h.travelvrseHubUrl
+          ? { '@type': 'WebPage', name: `Explore ${h.name} on TravelVRSE`, url: h.travelvrseHubUrl }
+          : undefined,
         isBasedOn: { '@id': `${RICHMOND_URLS.registryCanonical}#dataset` },
         containedInPlace: { '@id': `${RICHMOND_URLS.registryCanonical}#destination` },
         address: {

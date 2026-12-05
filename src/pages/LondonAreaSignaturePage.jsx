@@ -505,7 +505,7 @@ export default function LondonAreaSignaturePage({ forcedSlug }) {
                     </div>
 
                     <div style={{ fontSize: '12px', color: '#00e5ff', fontWeight: 700, marginBottom: '8px' }}>
-                      {stay.bestFor} • <span style={{ color: '#94a3b8' }}>From £{stay.indicativeRate}/nt</span>
+                      {stay.bestFor} • <span style={{ color: '#94a3b8' }}>Verification Level 2 (Field Audited)</span>
                     </div>
 
                     <div style={{ fontSize: '12px', color: '#cbd5e1', marginBottom: '10px' }}>
@@ -721,7 +721,16 @@ export default function LondonAreaSignaturePage({ forcedSlug }) {
                   className="vi-action-btn-secondary"
                   style={{ textDecoration: 'none' }}
                 >
-                  <span>Open 6-Area London JSON Dataset ↗</span>
+                  <span>Open 6-Area JSON Dataset ↗</span>
+                </a>
+                <a
+                  href="https://www.travelvrse.com/partner"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="vi-action-btn-secondary"
+                  style={{ textDecoration: 'none' }}
+                >
+                  <span>B2B White-Label Enquiries (TravelVRSE) ↗</span>
                 </a>
                 <a
                   href={area.travelvrseHubUrl}
@@ -730,7 +739,7 @@ export default function LondonAreaSignaturePage({ forcedSlug }) {
                   className="vi-btn-gold"
                   style={{ textDecoration: 'none' }}
                 >
-                  <span>View on TravelVRSE</span>
+                  <span>Consumer Guide &amp; Live Stays on TravelVRSE</span>
                   <ArrowUpRight size={14} />
                 </a>
               </div>

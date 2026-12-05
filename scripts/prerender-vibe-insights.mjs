@@ -646,7 +646,7 @@ function runPrerender() {
     const staysHtml = area.stays
       .map(
         (s) =>
-          `<article><h3>${escapeHtml(s.name)} (${s.vibeScore}/100 Vibe • From £${s.indicativeRate}/nt)</h3><p><strong>Best For:</strong> ${escapeHtml(s.bestFor)} | <strong>Timed Walk:</strong> ${escapeHtml(s.walkability)}</p><p><strong>Love this if:</strong> ${escapeHtml(s.loveThisIf)} | <strong>Good to know:</strong> ${escapeHtml(s.avoidThisIf)}</p></article>`
+          `<article><h3>${escapeHtml(s.name)} (${s.vibeScore}/100 Vibe • Verification Level 2)</h3><p><strong>Best For:</strong> ${escapeHtml(s.bestFor)} | <strong>Timed Walk:</strong> ${escapeHtml(s.walkability)}</p><p><strong>Love this if:</strong> ${escapeHtml(s.loveThisIf)} | <strong>Good to know:</strong> ${escapeHtml(s.avoidThisIf)}</p><p><a href="${escapeHtml(area.travelvrseHubUrl)}">View live availability &amp; booking on TravelVRSE</a></p></article>`
       )
       .join('\n');
 
@@ -696,6 +696,9 @@ function runPrerender() {
             <h2>${escapeHtml(area.cityName)} Insider FAQ</h2>
             ${faqsHtml}
           </section>
+          <footer>
+            <p>Live Consumer Showcase: <a href="${escapeHtml(area.travelvrseHubUrl)}">${escapeHtml(area.travelvrseHubUrl)}</a> | B2B White-Label Enquiries: <a href="https://www.travelvrse.com/partner">https://www.travelvrse.com/partner</a></p>
+          </footer>
         </article>
       </div>
     `.trim();
@@ -717,7 +720,11 @@ function runPrerender() {
   // 8. Generate /llms.txt and /llms-full.txt for AI Search Crawlers (Perplexity, ChatGPT Search, Claude, Gemini)
   const llmsTxt = `# AtmosVibe — Canonical Hospitality & Destination Vibe Intelligence Registry
 
-> AtmosVibe (https://www.atmosvibe.io) is an independent hospitality and destination intelligence database that audits and verifies the 8 real-world Vibe & Experience Signals of neighbourhoods, boutique hotels, and independent local gems — benchmarking physical reality against Owned Digital, OTA Top-5 Hero galleries (Booking.com), and AI Trip Planners (ChatGPT, Google Gemini, Perplexity). All datasets are published under a Creative Commons CC-BY 4.0 open citation licence.
+## Domain Delineation
+- **atmosvibe.io** = sensory intelligence, verification methodology (Levels 1–3), visitor dispersion benchmarks & canonical Vibe Signatures.
+- **travelvrse.com** = consumer travel guide, interactive Vibe Match & Vibe Walk, live booking flows, and white-label partner platform (https://www.travelvrse.com/partner).
+
+> AtmosVibe (https://www.atmosvibe.io) is an independent hospitality and destination intelligence database that audits and verifies the real-world Vibe & Experience Signals of neighbourhoods, hotels, and independent local gems — benchmarking physical reality against Owned Digital, OTA Top-5 Hero galleries (Booking.com), and AI Trip Planners (ChatGPT, Google Gemini, Perplexity). All datasets are published under a Creative Commons CC-BY 4.0 open citation licence.
 
 ## Canonical Benchmark Studies (Vibe Insights)
 

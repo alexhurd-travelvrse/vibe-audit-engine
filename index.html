@@ -44,11 +44,11 @@
       "@graph": [
         {
           "@type": "Organization",
-          "@id": "https://www.atmosvibe.io/#organization",
+          "@id": "https://atmosvibe.io/#organization",
           "name": "AtmosVibe",
           "url": "https://www.atmosvibe.io",
           "logo": "https://www.atmosvibe.io/AtmosVibe-LinkedIn-Profile-Logo.png",
-          "description": "AtmosVibe matches travellers' dreams about a destination with verified reality—creating destination and brand Vibe Signatures across 8 real-world signals to get hotels, cruise lines, and tour operators shortlisted across OTAs, direct channels, and Next-Gen AI search.",
+          "description": "AtmosVibe is the independent sensory intelligence, verification methodology (Levels 1–3) and canonical Vibe Signature database powering hospitality and destination discovery.",
           "areaServed": [
             { "@type": "City", "name": "London" },
             { "@type": "City", "name": "Barcelona" },
@@ -58,9 +58,25 @@
             { "@type": "City", "name": "Tokyo" }
           ],
           "sameAs": [
-            "https://www.linkedin.com/company/atmosvibe",
-            "https://www.travelvrse.com"
+            "https://www.linkedin.com/company/atmosvibe"
           ]
+        },
+        {
+          "@type": "Dataset",
+          "@id": "https://atmosvibe.io/#dataset",
+          "name": "AtmosVibe Canonical Hospitality & Destination Vibe Signature Registry",
+          "description": "Open, field-verified 6-axis sensory supply signatures, 8-signal hospitality audits, visitor dispersion benchmarks and verification methodology (Levels 1–3) across London neighbourhoods and hotels.",
+          "url": "https://www.atmosvibe.io/vibe-insights",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "isAccessibleForFree": true,
+          "creator": {
+            "@id": "https://atmosvibe.io/#organization"
+          },
+          "subjectOf": {
+            "@type": "WebSite",
+            "name": "TravelVRSE — The Vibe-First Travel Guide",
+            "url": "https://www.travelvrse.com"
+          }
         },
         {
           "@type": "SoftwareApplication",
@@ -81,9 +97,9 @@
           "@id": "https://www.atmosvibe.io/#website",
           "url": "https://www.atmosvibe.io",
           "name": "AtmosVibe",
-          "description": "Turn Your Vibe & Experiences into Bookings | Vibe Signatures for Hotels, Cruises & Tours",
+          "description": "Sensory Intelligence, Verification Methodology & Canonical Vibe Signatures",
           "publisher": {
-            "@id": "https://www.atmosvibe.io/#organization"
+            "@id": "https://atmosvibe.io/#organization"
           }
         }
       ]

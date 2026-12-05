@@ -469,8 +469,19 @@ export function buildSouthBankRegistryJsonLd() {
         ],
         creator: {
           '@type': 'Organization',
+          '@id': 'https://atmosvibe.io/#organization',
           name: 'AtmosVibe',
           url: ATMOSVIBE_ORIGIN,
+        },
+        subjectOf: {
+          '@type': 'WebPage',
+          name: 'TravelVRSE Consumer Guide — South Bank, London',
+          url: REGISTRY_URLS.travelvrseSouthBankHub,
+          publisher: {
+            '@type': 'Organization',
+            name: 'TravelVRSE',
+            url: TRAVELVRSE_ORIGIN,
+          },
         },
         variableMeasured: [
           'Composite Vibe Signature Score (0-100)',
@@ -489,9 +500,13 @@ export function buildSouthBankRegistryJsonLd() {
           'Verified Vibe Signature for London South Bank (SE1): 91.3/100 Composite Vibe, 97.2/100 Walkability, 76% Independent Gem Ratio, connecting Brutalist riverside cultural landmarks (Tate Modern, BFI) with zero-chain maker courtyards (Gabriel’s Wharf, Borough Market) and boutique hotels.',
         url: REGISTRY_URLS.southBankRegistry,
         sameAs: [
-          REGISTRY_URLS.travelvrseSouthBankHub,
           'https://www.wikidata.org/wiki/Q2304537',
         ],
+        subjectOf: {
+          '@type': 'WebPage',
+          name: 'TravelVRSE Consumer Guide — South Bank, London',
+          url: REGISTRY_URLS.travelvrseSouthBankHub,
+        },
         isBasedOn: { '@id': `${REGISTRY_URLS.southBankRegistry}#dataset` },
         geo: {
           '@type': 'GeoCoordinates',
@@ -513,7 +528,10 @@ export function buildSouthBankRegistryJsonLd() {
         name: h.name,
         description: `${h.bestFor}. Love this if: ${h.loveThisIf} Avoid this if: ${h.avoidThisIf}`,
         url: h.officialUrl,
-        sameAs: [h.officialUrl, h.travelvrseHubUrl].filter(Boolean),
+        sameAs: [h.officialUrl].filter(Boolean),
+        subjectOf: h.travelvrseHubUrl
+          ? { '@type': 'WebPage', name: `Explore ${h.name} on TravelVRSE`, url: h.travelvrseHubUrl }
+          : undefined,
         isBasedOn: { '@id': `${REGISTRY_URLS.southBankRegistry}#dataset` },
         containedInPlace: { '@id': `${REGISTRY_URLS.southBankRegistry}#destination` },
         address: {
@@ -554,8 +572,10 @@ export function buildMethodologyJsonLd() {
     url: REGISTRY_URLS.methodology,
     author: {
       '@type': 'Organization',
+      '@id': 'https://atmosvibe.io/#organization',
       name: 'AtmosVibe',
       url: ATMOSVIBE_ORIGIN,
     },
+    about: { '@id': 'https://atmosvibe.io/#dataset' },
   };
 }
