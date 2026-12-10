@@ -57,6 +57,9 @@
       "temporalCoverage": "2026-12",
       "cityName": "South Bank",
       "fullTitle": "South Bank, London (SE1)",
+      "clinicalLabel": "London South Bank (SE1)",
+      "clinicalTitle": "London South Bank (SE1) Sensory Dataset & Benchmarks | Atmosvibe",
+      "clinicalDescription": "Canonical Atmosvibe sensory dataset for London South Bank (SE1): 6-axis environmental scores, dispersion corridors, 4-pillar Cultural Attention benchmarks and methodology.",
       "spatialName": "South Bank, London (SE1)",
       "postcode": "SE1",
       "geo": {
@@ -401,6 +404,9 @@
       "temporalCoverage": "2026-12",
       "cityName": "Richmond",
       "fullTitle": "Richmond, London (TW9)",
+      "clinicalLabel": "London Richmond (TW9)",
+      "clinicalTitle": "London Richmond (TW9) Sensory Dataset & Benchmarks | Atmosvibe",
+      "clinicalDescription": "Canonical Atmosvibe sensory dataset for London Richmond (TW9): 6-axis environmental scores, dispersion corridors, 4-pillar Cultural Attention benchmarks and methodology.",
       "spatialName": "Richmond upon Thames, London (TW9)",
       "postcode": "TW9",
       "geo": {
@@ -739,6 +745,9 @@
       "temporalCoverage": "2026-12",
       "cityName": "Fulham Pier & Putney",
       "fullTitle": "Fulham Pier & Putney, London (SW6 / SW15)",
+      "clinicalLabel": "London Fulham & Putney (SW6/SW15)",
+      "clinicalTitle": "London Fulham & Putney (SW6/SW15) Sensory Dataset & Benchmarks | Atmosvibe",
+      "clinicalDescription": "Canonical Atmosvibe sensory dataset for London Fulham & Putney (SW6/SW15): 6-axis environmental scores, dispersion corridors, 4-pillar Cultural Attention benchmarks and methodology.",
       "spatialName": "Fulham Pier & Putney, London (SW6 / SW15)",
       "postcode": "SW6 / SW15",
       "geo": {
@@ -1022,6 +1031,9 @@
       "temporalCoverage": "2026-12",
       "cityName": "Borough & Bermondsey",
       "fullTitle": "Borough & Bermondsey, London (SE1)",
+      "clinicalLabel": "London Borough & Bermondsey (SE1)",
+      "clinicalTitle": "London Borough & Bermondsey (SE1) Sensory Dataset & Benchmarks | Atmosvibe",
+      "clinicalDescription": "Canonical Atmosvibe sensory dataset for London Borough & Bermondsey (SE1): 6-axis environmental scores, dispersion corridors, 4-pillar Cultural Attention benchmarks and methodology.",
       "spatialName": "Borough & Bermondsey, London (SE1)",
       "postcode": "SE1",
       "geo": {
@@ -1300,6 +1312,9 @@
       "temporalCoverage": "2026-12",
       "cityName": "Soho",
       "fullTitle": "Soho, London (W1)",
+      "clinicalLabel": "London Soho (W1)",
+      "clinicalTitle": "London Soho (W1) Sensory Dataset & Benchmarks | Atmosvibe",
+      "clinicalDescription": "Canonical Atmosvibe sensory dataset for London Soho (W1): 6-axis environmental scores, dispersion corridors, 4-pillar Cultural Attention benchmarks and methodology.",
       "spatialName": "Soho, London (W1)",
       "postcode": "W1",
       "geo": {
@@ -1578,6 +1593,9 @@
       "temporalCoverage": "2026-12",
       "cityName": "Shoreditch",
       "fullTitle": "Shoreditch, London (E1 / E2)",
+      "clinicalLabel": "London Shoreditch (E1/E2)",
+      "clinicalTitle": "London Shoreditch (E1/E2) Sensory Dataset & Benchmarks | Atmosvibe",
+      "clinicalDescription": "Canonical Atmosvibe sensory dataset for London Shoreditch (E1/E2): 6-axis environmental scores, dispersion corridors, 4-pillar Cultural Attention benchmarks and methodology.",
       "spatialName": "Shoreditch, London (E1 / E2)",
       "postcode": "E1 / E2",
       "geo": {

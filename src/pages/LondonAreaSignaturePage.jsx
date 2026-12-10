@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ShieldCheck,
@@ -26,6 +26,12 @@ export default function LondonAreaSignaturePage({ forcedSlug }) {
 
   const jsonLd = useMemo(() => buildLondonAreaSignatureJsonLd(area.slug), [area.slug]);
   const benchmark = area.illustrativeBenchmark;
+
+  useEffect(() => {
+    if (area.clinicalTitle) {
+      document.title = area.clinicalTitle;
+    }
+  }, [area.clinicalTitle]);
 
   // Canonical v1.1.0 Sensory Evidence & Dataset View (Richmond TW9 flagship template — strict anti-cannibalisation)
   if (area.vibeTrends) {
@@ -162,8 +168,8 @@ export default function LondonAreaSignaturePage({ forcedSlug }) {
                   letterSpacing: '-0.02em',
                 }}
               >
-                {area.fullTitle}:{' '}
-                <span className="vi-title-accent">Verified Vibe Signature &amp; Sensory Dataset</span>
+                {area.clinicalLabel || area.fullTitle}{' '}
+                <span className="vi-title-accent">Sensory Dataset &amp; Benchmarks</span>
               </h1>
 
               <p
@@ -175,19 +181,20 @@ export default function LondonAreaSignaturePage({ forcedSlug }) {
                   maxWidth: '940px',
                 }}
               >
-                {area.tagline} Published by <strong>AtmosVibe</strong> as the sole canonical{' '}
-                <code>@type: &quot;Dataset&quot;</code> (<code>https://atmosvibe.io/signatures/london/{area.slug}</code>)
-                for independent sensory evidence, visitor dispersion baselines, and B2B destination intelligence.
+                {area.clinicalDescription || area.tagline} Published by <strong>AtmosVibe</strong> as the sole
+                canonical <code>@type: &quot;Dataset&quot;</code> (
+                <code>https://atmosvibe.io/signatures/london/{area.slug}</code>) for independent sensory evidence,
+                visitor dispersion baselines, and B2B destination intelligence.
               </p>
 
-              {/* Single Clean Outbound Reference to Travelvrse */}
+              {/* Prominent Consumer Handoff Link Above the Fold */}
               <div
                 style={{
-                  padding: '0.9rem 1.15rem',
+                  padding: '0.95rem 1.2rem',
                   borderRadius: '12px',
                   background: 'rgba(0, 229, 255, 0.08)',
                   border: '1px solid rgba(0, 229, 255, 0.28)',
-                  fontSize: '0.88rem',
+                  fontSize: '0.9rem',
                   color: '#e2e8f0',
                   display: 'flex',
                   alignItems: 'center',
@@ -197,16 +204,16 @@ export default function LondonAreaSignaturePage({ forcedSlug }) {
                 }}
               >
                 <span>
-                  See how this sensory dataset powers live traveller recommendations on the{' '}
+                  Looking for traveller recommendations, stays and live picks? Explore the consumer guide powered by
+                  this dataset on{' '}
                   <a
                     href={area.travelvrseHubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: '#00e5ff', fontWeight: 800, textDecoration: 'underline' }}
                   >
-                    Travelvrse {area.cityName} Guide
+                    Travelvrse →
                   </a>
-                  .
                 </span>
                 <span style={{ fontSize: '11.5px', color: '#94a3b8', fontWeight: 600 }}>
                   Spatial: {area.spatialName || area.fullTitle} ({area.geo?.latitude}, {area.geo?.longitude})

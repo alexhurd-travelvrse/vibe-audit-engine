@@ -689,9 +689,9 @@ function runPrerender() {
           <article>
             <header>
               <p>CANONICAL SENSORY DATASET • ${escapeHtml(area.registryCode)} • v${escapeHtml(area.datasetVersion || '1.1.0')} • UPDATED ${escapeHtml(area.dateModified || area.lastFieldAudit)}</p>
-              <h1>${escapeHtml(area.fullTitle)}: Verified Vibe Signature &amp; Sensory Dataset</h1>
-              <p>${escapeHtml(area.tagline)}</p>
-              <p>See how this sensory dataset powers live traveller recommendations on the <a href="${escapeHtml(area.travelvrseHubUrl)}">Travelvrse ${escapeHtml(area.cityName)} Guide</a>.</p>
+              <h1>${escapeHtml(area.clinicalLabel || area.fullTitle)} Sensory Dataset &amp; Benchmarks</h1>
+              <p>${escapeHtml(area.clinicalDescription || area.tagline)}</p>
+              <p>Looking for traveller recommendations, stays and live picks? Explore the consumer guide powered by this dataset on <a href="${escapeHtml(area.travelvrseHubUrl)}">Travelvrse &rarr;</a></p>
             </header>
             <section>
               <h2>Fixed 6-Axis Sensory Baseline (supplySignature — ${escapeHtml(area.postcode)})</h2>
@@ -728,8 +728,8 @@ function runPrerender() {
         </div>
       `.trim();
 
-      pageTitle = `${area.fullTitle} Verified Vibe Signature & Sensory Dataset | AtmosVibe`;
-      pageDescription = area.tagline;
+      pageTitle = area.clinicalTitle || `${area.fullTitle} Sensory Dataset & Benchmarks | Atmosvibe`;
+      pageDescription = area.clinicalDescription || area.tagline;
     } else {
       const axesHtml = ATMOSVIBE_SIX_AXES.map(
         (ax) =>
