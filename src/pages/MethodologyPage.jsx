@@ -158,6 +158,78 @@ export default function MethodologyPage() {
               </div>
             )}
 
+            {/* 4-Pillar CAS Weighting */}
+            {Array.isArray(ATMOSVIBE_METHODOLOGY_DATA.casFourPillars) && (
+              <div style={{ marginBottom: '2rem' }}>
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    letterSpacing: '0.1em',
+                    textTransform: 'uppercase',
+                    color: '#00e5ff',
+                    marginBottom: '0.75rem',
+                  }}
+                >
+                  4-PILLAR CAS (CULTURAL ATTENTION SCORE) WEIGHTING — ZERO SPOTIFY · ZERO REDDIT
+                </div>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(215px, 1fr))',
+                    gap: '0.9rem',
+                  }}
+                >
+                  {ATMOSVIBE_METHODOLOGY_DATA.casFourPillars.map((item) => (
+                    <div key={item.pillar} className="vi-diag-panel" style={{ padding: '1rem 1.15rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }}>
+                        <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#ffffff' }}>{item.pillar}</span>
+                        <span style={{ fontSize: '13px', fontWeight: 900, color: '#00e5ff' }}>{item.weight}</span>
+                      </div>
+                      <p style={{ fontSize: '0.8rem', color: '#cbd5e1', lineHeight: 1.5, margin: 0 }}>{item.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* 8-Level Behavioural Evidence Hierarchy */}
+            {Array.isArray(ATMOSVIBE_METHODOLOGY_DATA.evidenceHierarchy) && (
+              <div style={{ marginBottom: '2rem' }}>
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    letterSpacing: '0.1em',
+                    textTransform: 'uppercase',
+                    color: '#ffd700',
+                    marginBottom: '0.75rem',
+                  }}
+                >
+                  8-LEVEL BEHAVIOURAL EVIDENCE HIERARCHY (FROM PASSIVE EXPOSURE TO VERIFIED STAY)
+                </div>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                    gap: '0.75rem',
+                  }}
+                >
+                  {ATMOSVIBE_METHODOLOGY_DATA.evidenceHierarchy.map((step) => (
+                    <div key={step.level} className="vi-diag-panel" style={{ padding: '0.9rem 1.05rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                        <span style={{ fontSize: '12px', fontWeight: 900, color: '#ffd700' }}>
+                          {step.level} · {step.name}
+                        </span>
+                        <code style={{ fontSize: '11px', color: '#34d399', fontWeight: 800 }}>{step.bucket}</code>
+                      </div>
+                      <p style={{ fontSize: '0.79rem', color: '#cbd5e1', lineHeight: 1.48, margin: 0 }}>{step.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div style={{ display: 'grid', gap: '1.15rem' }}>
               {ATMOSVIBE_METHODOLOGY_DATA.pillars.map((pillar) => (
                 <div key={pillar.id} className="vi-diag-panel" style={{ padding: '1.35rem 1.5rem' }}>

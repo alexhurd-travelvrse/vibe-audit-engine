@@ -405,20 +405,26 @@ export const SOUTH_BANK_LOCAL_GEM_SIGNATURES = [
 ];
 
 export const ATMOSVIBE_METHODOLOGY_DATA = {
-  code: 'AV-METH-2026-V3',
-  lastUpdated: '2026-12-08',
-  title: 'AtmosVibe Sensory Signature, 3-Score Intelligence & Verification Methodology',
+  code: 'AV-METH-2026-V3.1',
+  lastUpdated: '2026-12-10',
+  title: 'AtmosVibe Sensory Signature, 4-Pillar CAS & 3-Score Intelligence Methodology',
   subtitle:
-    'How AtmosVibe independently measures neighbourhood sensory baselines, visitor dispersion corridors, Canonical Vibe Trend Taxonomy v1.0.0 signals, and the 3-Score Framework (CAS, CVIS, CIS) — cleanly separated from consumer travel decisions on travelvrse.com.',
+    'How AtmosVibe independently measures neighbourhood sensory baselines, visitor dispersion corridors, Canonical Vibe Trend Taxonomy v1.0.0 signals (14 Core DNA + 6 Pulse permanent snake_case IDs including hidden_gems), the live 4-Pillar CAS model, and the 3-Score Framework (CAS, CVIS, CIS) — cleanly separated from consumer travel decisions on travelvrse.com.',
   editorialDisclosure:
     'AtmosVibe Vibe Signatures and Vibe Insights benchmark scores are produced independently using standardised field audits, computer-vision gallery diagnostics, and geospatial walkability telemetry. Properties cannot pay to alter a benchmark score, suppress an OTA diagnostic finding, or modify a sensory verdict, in compliance with UK CMA and DMCC Act transparency standards. Data Compliance: Spotify analytics are strictly excluded per Spotify Developer Policy, and Reddit data is excluded from commercial B2B intelligence pending commercial API approval.',
+  casFourPillars: [
+    { pillar: 'Google UK Search', weight: '30%', detail: 'UK autocomplete & query demand volume across canonical neighbourhood & vibe intents.' },
+    { pillar: 'Gemini GEO Audit', weight: '30%', detail: 'Live grounded AI-search citation share and recommendation frequency across structured neighbourhood prompts.' },
+    { pillar: 'UK Editorial News RSS', weight: '20%', detail: 'Verified UK culture, hospitality, and local press coverage (Time Out, SquareMeal, local guides).' },
+    { pillar: 'Social Pulse (TikTok/IG/YouTube)', weight: '20%', detail: 'Curated short-form video and social discovery momentum — strictly excluding Spotify analytics and Reddit.' },
+  ],
   threeScoreFramework: [
     {
       code: 'CAS',
       name: 'Cultural Attention Score',
-      scope: 'External Demand & Cultural Momentum',
+      scope: '4-Pillar External Demand (30/30/20/20)',
       summary:
-        'Measures external search, editorial, events, and curated social attention across verified cultural and press sources. Strictly excludes Spotify analytics (per Spotify Developer Policy) and excludes Reddit from commercial B2B intelligence pending commercial API approval.',
+        'Measures external cultural attention using a fixed 4-pillar weighting: Google UK Search (30%) · Gemini GEO (30%) · UK Editorial News RSS (20%) · Social Pulse across TikTok/IG/YouTube (20%). Strictly excludes Spotify analytics (per Spotify Developer Policy) and excludes Reddit from commercial B2B intelligence pending commercial API approval.',
     },
     {
       code: 'CVIS',
@@ -435,32 +441,42 @@ export const ATMOSVIBE_METHODOLOGY_DATA = {
         'Tracks time-qualified commercial actions (Add Dates, live availability views, booking clicks, and completed bookings) strictly separated from CAS and CVIS so cultural attention is never conflated with transaction conversion.',
     },
   ],
+  evidenceHierarchy: [
+    { level: 'L1', name: 'Passive Exposure', bucket: 'CAS', detail: 'Impressions, social reach, and unverified media volume (lowest behavioural commitment).' },
+    { level: 'L2', name: 'Active Search & GEO Discovery', bucket: 'CAS', detail: 'Explicit UK search queries and AI-grounded neighbourhood exploration.' },
+    { level: 'L3', name: 'Vibe Match Binary Choice (Beats 01–04)', bucket: 'CVIS', detail: 'Forced head-to-head sensory trade-off choices (e.g. Live December Beat 04 Hype-vs-Intent showdowns).' },
+    { level: 'L4', name: '6-Slot Itinerary Swap / Re-Rank', bucket: 'CVIS', detail: 'Active replacement of a default honey-pot or stay with a preferred alternative corridor or property.' },
+    { level: 'L5', name: 'Explicit Save / Bookmark / Like', bucket: 'CVIS', detail: 'Deliberate shortlist curation saved for trip planning.' },
+    { level: 'L6', name: 'Time-Qualified Date Selection', bucket: 'CIS', detail: 'Entering real check-in/check-out dates and occupancy to inspect live availability.' },
+    { level: 'L7', name: 'Prebook / Checkout Intent Click', bucket: 'CIS', detail: 'Rate selection and prebook initiation on a verified stay.' },
+    { level: 'L8', name: 'Completed Verified Stay & Post-Stay Dispersion', bucket: 'CIS', detail: 'Confirmed reservation and real-world neighbourhood dispersion outcome (highest behavioural truth).' },
+  ],
   gatingRule:
-    'Public SEO/GEO vs. Licensed B2B Boundary: AtmosVibe publishes the 6-axis sensory baseline, measured dispersion corridors, active/silent Canonical Vibe Trend Taxonomy v1.0.0 tags (14 Core DNA + 6 Pulse permanent snake_case IDs), and headline directional Hype vs. Intent findings publicly. Granular hotel-vs-hotel swap win matrices, CIS conversion funnels, and raw DMO cohort exports remain private for licensed B2B clients.',
+    'Public SEO/GEO vs. Licensed B2B Boundary: AtmosVibe publishes the 6-axis sensory baseline, measured dispersion corridors (standardised with nature_water, food_drink, makers_retail, culture_art), active/silent Canonical Vibe Trend Taxonomy v1.0.0 tags (14 Core DNA + 6 Pulse permanent snake_case IDs including hidden_gems), and headline directional Hype vs. Intent findings publicly. Granular hotel-vs-hotel swap win matrices, CIS conversion funnels, and raw DMO cohort exports remain private for licensed B2B clients.',
   pillars: [
     {
       id: 'three-score-framework',
-      title: '1. The 3-Score Intelligence Framework (CAS, CVIS & CIS)',
+      title: '1. The 3-Score Intelligence Framework (CAS, CVIS & CIS) & 4-Pillar CAS Weighting',
       summary:
-        'AtmosVibe separates external hype from genuine sensory preference and commercial conversion using three distinct metrics: (1) Cultural Attention Score (CAS — external search, editorial, events & curated social attention; excluding Spotify analytics per Spotify Developer Policy and excluding Reddit from commercial B2B intelligence pending commercial API approval), (2) Confirmed Vibe Intent Score (CVIS — first-party anonymised Vibe Match Beat 01–04 choices, 6-slot Swaps, Likes & Saves), and (3) Commercial Intent Score (CIS — time-qualified Add Dates, availability views, booking clicks & completed bookings).',
+        'AtmosVibe separates external hype from genuine sensory preference and commercial conversion using three distinct metrics: (1) Cultural Attention Score (CAS — Google UK Search 30% · Gemini GEO 30% · UK Editorial News RSS 20% · Social Pulse TikTok/IG/YouTube 20%; excluding Spotify analytics per Spotify Developer Policy and excluding Reddit from commercial B2B intelligence pending commercial API approval), (2) Confirmed Vibe Intent Score (CVIS — first-party anonymised Vibe Match Beat 01–04 choices, 6-slot Swaps, Likes & Saves), and (3) Commercial Intent Score (CIS — time-qualified Add Dates, availability views, booking clicks & completed bookings).',
     },
     {
       id: 'six-axis-and-taxonomy',
       title: '2. 6-Axis Sensory Supply Baseline & Canonical Vibe Trend Taxonomy v1.0.0',
       summary:
-        'Every canonical neighbourhood signature (starting with Richmond, London TW9) publishes a fixed 6-axis environmental profile (Dispersion, Acoustic Calm, Cultural Depth, Evening Peak / Diurnal Rhythm, Design Edge, Spend Ethos on a 0–100 scale), measured off-peak dispersion corridors, diurnal rhythm windows, and permanent snake_case tags from Canonical Vibe Trend Taxonomy v1.0.0 (14 Core DNA + 6 Pulse tags), including explicitly inactive/silent tags to prove objective rigour.',
+        'Every canonical neighbourhood signature across all 6 London areas publishes a fixed 6-axis environmental profile (Dispersion, Acoustic Calm, Cultural Depth, Evening Peak / Diurnal Rhythm, Design Edge, Spend Ethos on a 0–100 scale), measured off-peak dispersion corridors, diurnal rhythm windows, and permanent snake_case tags from Canonical Vibe Trend Taxonomy v1.0.0 (14 Core DNA + 6 Pulse tags, including hidden_gems / Hidden Gems), alongside explicitly inactive/silent tags to prove objective rigour.',
     },
     {
-      id: 'eight-signals',
-      title: '3. The 8 Verified Vibe & Experience Signals (90%+ Fact vs. Opinion)',
+      id: 'eight-level-hierarchy',
+      title: '3. The 8-Level Behavioural Evidence Hierarchy',
       summary:
-        'Unlike subjective star ratings or unverified user reviews, AtmosVibe audits decompose a hotel, local gem, or neighbourhood into 8 verifiable physical and sensory signals: On-Site Experiences, Walkable Micro-Neighbourhood & Timed Corridors, Sleep Sanctuary & Acoustics (dB), Natural Light & Golden-Hour Orientation, Architectural & Design DNA, Independent / Zero-Chain Venue Ratio, Diurnal Crowd Rhythm & Dispersion, and Honest Fit Trade-Offs.',
+        'Not all travel signals carry equal truth. AtmosVibe weights behavioural evidence across 8 ascending levels — from Passive Exposure (L1) and Active Search/GEO Discovery (L2) in CAS, through Vibe Match Binary Choices (L3), 6-Slot Swaps (L4), and Explicit Saves (L5) in CVIS, up to Date Selection (L6), Prebook Clicks (L7), and Completed Verified Stays (L8) in CIS.',
     },
     {
       id: 'multi-channel-benchmark',
-      title: '4. Multi-Channel Discoverability Benchmark & Domain Delineation',
+      title: '4. Multi-Channel Discoverability Benchmark & Strict Domain Delineation',
       summary:
-        'AtmosVibe (atmosvibe.io) is the sole canonical Dataset publisher owning sensory evidence, methodology, and independent B2B intelligence. Consumer travel guides, hotel price tables, live bookings, walks, and FAQs live exclusively on TravelVRSE (travelvrse.com), which cites AtmosVibe datasets via Schema.org isBasedOn.',
+        'AtmosVibe (atmosvibe.io) is the sole canonical Dataset publisher owning sensory evidence, methodology, and independent B2B intelligence. Consumer travel guides, hotel price tables, live bookings, walks, and FAQs live exclusively on TravelVRSE (travelvrse.com), which cites AtmosVibe datasets via Schema.org WebPage.isBasedOn.',
     },
   ],
 };
