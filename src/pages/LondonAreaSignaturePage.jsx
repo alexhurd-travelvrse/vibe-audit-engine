@@ -27,6 +27,764 @@ export default function LondonAreaSignaturePage({ forcedSlug }) {
   const jsonLd = useMemo(() => buildLondonAreaSignatureJsonLd(area.slug), [area.slug]);
   const benchmark = area.illustrativeBenchmark;
 
+  // Canonical v1.1.0 Sensory Evidence & Dataset View (Richmond TW9 flagship template — strict anti-cannibalisation)
+  if (area.vibeTrends) {
+    const trends = area.vibeTrends;
+    return (
+      <div className="vi-page">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+
+        <div className="vi-container" style={{ paddingTop: '2.25rem', paddingBottom: '3.5rem' }}>
+          {/* Top Navigation */}
+          <div
+            className="vi-eyebrow-row"
+            style={{
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '0.75rem',
+              marginBottom: '1rem',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+              <Link to="/vibe-insights" className="vi-back-link">
+                ← Vibe Insights &amp; Registry Directory
+              </Link>
+              <Link
+                to="/methodology"
+                style={{
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  color: '#00e5ff',
+                  textDecoration: 'none',
+                  padding: '6px 12px',
+                  borderRadius: '999px',
+                  border: '1px solid rgba(0, 229, 255, 0.35)',
+                  background: 'rgba(0, 229, 255, 0.08)',
+                }}
+              >
+                3-Score Methodology (CAS / CVIS / CIS)
+              </Link>
+            </div>
+          </div>
+
+          {/* 6-Area London Switcher Strip */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              flexWrap: 'wrap',
+              marginBottom: '1.35rem',
+              padding: '0.75rem 1rem',
+              borderRadius: '14px',
+              background: 'rgba(15, 23, 42, 0.72)',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+            }}
+          >
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 800,
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+                color: '#00e5ff',
+                marginRight: '0.35rem',
+              }}
+            >
+              London 6-Area Canonical Registry:
+            </span>
+            {LONDON_SIX_AREAS_LIST.map((item) => {
+              const isActive = item.slug === area.slug;
+              return (
+                <Link
+                  key={item.slug}
+                  to={`/signatures/london/${item.slug}`}
+                  style={{
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    padding: '5px 12px',
+                    borderRadius: '999px',
+                    background: isActive ? 'rgba(0, 229, 255, 0.16)' : 'rgba(255, 255, 255, 0.04)',
+                    color: isActive ? '#00e5ff' : '#cbd5e1',
+                    border: isActive
+                      ? '1px solid rgba(0, 229, 255, 0.45)'
+                      : '1px solid rgba(255, 255, 255, 0.08)',
+                  }}
+                >
+                  {item.cityName} ({item.postcode})
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* HERO: CANONICAL DATASET & SENSORY EVIDENCE */}
+          <section className="vi-section" style={{ paddingTop: 0, paddingBottom: '1.25rem' }}>
+            <div className="vi-category-block" style={{ padding: '2.35rem 2.5rem' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '0.75rem',
+                  marginBottom: '0.75rem',
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    color: '#00e5ff',
+                  }}
+                >
+                  CANONICAL SENSORY DATASET • {area.registryCode} • v{area.datasetVersion || '1.1.0'} • UPDATED{' '}
+                  {area.dateModified || area.lastFieldAudit}
+                </div>
+                <span className="vi-data-pill">
+                  Taxonomy {trends.taxonomyVersion} • {trends.period}
+                </span>
+              </div>
+
+              <h1
+                style={{
+                  fontSize: 'clamp(1.65rem, 2.8vw, 2.35rem)',
+                  fontWeight: 900,
+                  color: '#ffffff',
+                  margin: '0 0 0.85rem',
+                  lineHeight: 1.22,
+                  letterSpacing: '-0.02em',
+                }}
+              >
+                {area.fullTitle}:{' '}
+                <span className="vi-title-accent">Verified Vibe Signature &amp; Sensory Dataset</span>
+              </h1>
+
+              <p
+                style={{
+                  fontSize: '0.96rem',
+                  color: '#cbd5e1',
+                  lineHeight: 1.7,
+                  margin: '0 0 1.25rem',
+                  maxWidth: '940px',
+                }}
+              >
+                {area.tagline} Published by <strong>AtmosVibe</strong> as the sole canonical{' '}
+                <code>@type: &quot;Dataset&quot;</code> (<code>https://atmosvibe.io/signatures/london/{area.slug}</code>)
+                for independent sensory evidence, visitor dispersion baselines, and B2B destination intelligence.
+              </p>
+
+              {/* Single Clean Outbound Reference to Travelvrse */}
+              <div
+                style={{
+                  padding: '0.9rem 1.15rem',
+                  borderRadius: '12px',
+                  background: 'rgba(0, 229, 255, 0.08)',
+                  border: '1px solid rgba(0, 229, 255, 0.28)',
+                  fontSize: '0.88rem',
+                  color: '#e2e8f0',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '0.75rem',
+                }}
+              >
+                <span>
+                  See how this sensory dataset powers live traveller recommendations on the{' '}
+                  <a
+                    href={area.travelvrseHubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#00e5ff', fontWeight: 800, textDecoration: 'underline' }}
+                  >
+                    Travelvrse {area.cityName} Guide
+                  </a>
+                  .
+                </span>
+                <span style={{ fontSize: '11.5px', color: '#94a3b8', fontWeight: 600 }}>
+                  Spatial: {area.spatialName || area.fullTitle} ({area.geo?.latitude}, {area.geo?.longitude})
+                </span>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 1: FIXED 6-AXIS SENSORY BASELINE & DIURNAL RHYTHM */}
+          <section className="vi-section" style={{ paddingTop: '0.25rem', paddingBottom: '1.25rem' }}>
+            <div className="vi-category-block" style={{ padding: '2rem 2.25rem' }}>
+              <div
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 800,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  color: '#00e5ff',
+                  marginBottom: '0.3rem',
+                }}
+              >
+                SECTION 1 • FIXED 6-AXIS SENSORY BASELINE (SUPPLYSIGNATURE — {area.postcode})
+              </div>
+              <h2 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#ffffff', margin: '0 0 1.2rem' }}>
+                {area.fullTitle} — 6-Axis Environmental &amp; Sensory Profile
+              </h2>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+                  gap: '1rem',
+                }}
+              >
+                {ATMOSVIBE_SIX_AXES.map((axis) => {
+                  const supplyVal = area.supplySignature[axis.key] ?? 75;
+                  const axisNote = area.supplyAxisNotes?.[axis.key];
+                  return (
+                    <div key={axis.key} className="vi-diag-panel">
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          marginBottom: '6px',
+                        }}
+                      >
+                        <span style={{ fontSize: '0.95rem', fontWeight: 800, color: '#ffffff' }}>
+                          {axis.label}
+                        </span>
+                        <span style={{ fontSize: '13px', fontWeight: 900, color: '#34d399' }}>
+                          {supplyVal} / 100
+                        </span>
+                      </div>
+
+                      <div
+                        style={{
+                          height: '7px',
+                          borderRadius: '999px',
+                          background: 'rgba(255,255,255,0.08)',
+                          overflow: 'hidden',
+                          marginBottom: '8px',
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: `${supplyVal}%`,
+                            height: '100%',
+                            background: 'linear-gradient(90deg, #00e5ff, #34d399)',
+                            borderRadius: '999px',
+                          }}
+                        />
+                      </div>
+
+                      {axisNote && (
+                        <p style={{ fontSize: '0.8rem', color: '#cbd5e1', lineHeight: 1.5, margin: '0 0 6px' }}>
+                          {axisNote}
+                        </p>
+                      )}
+
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          fontSize: '11px',
+                          color: '#64748b',
+                        }}
+                      >
+                        <span>0: {axis.lowLabel}</span>
+                        <span>100: {axis.highLabel}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Day-to-Night Diurnal Rhythm */}
+              {Array.isArray(area.diurnalRhythm) && (
+                <div style={{ marginTop: '1.5rem' }}>
+                  <div
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.08em',
+                      color: '#34d399',
+                      marginBottom: '0.65rem',
+                    }}
+                  >
+                    Day-to-Night Diurnal Rhythm ({area.postcode}):
+                  </div>
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                      gap: '0.85rem',
+                    }}
+                  >
+                    {area.diurnalRhythm.map((slot) => (
+                      <div key={slot.phase} className="vi-diag-panel">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+                          <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#ffffff' }}>
+                            {slot.phase}
+                          </span>
+                          <span style={{ fontSize: '12px', fontWeight: 700, color: '#00e5ff' }}>
+                            {slot.window}
+                          </span>
+                        </div>
+                        <p style={{ fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.5, margin: 0 }}>
+                          {slot.note}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* SECTION 2: MEASURED DISPERSION CORRIDORS */}
+          <section className="vi-section" style={{ paddingTop: '0.25rem', paddingBottom: '1.25rem' }}>
+            <div className="vi-category-block" style={{ padding: '2rem 2.25rem' }}>
+              <div
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 800,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  color: '#ffd700',
+                  marginBottom: '0.3rem',
+                }}
+              >
+                SECTION 2 • MEASURED DISPERSION CORRIDORS ({area.postcode})
+              </div>
+              <h2 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#ffffff', margin: '0 0 1.15rem' }}>
+                Verified Off-Peak Spatial Corridors
+              </h2>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                  gap: '1rem',
+                }}
+              >
+                {area.dispersionCorridors.map((corr, idx) => (
+                  <div
+                    key={corr.id}
+                    style={{
+                      padding: '1.1rem 1.25rem',
+                      borderRadius: '14px',
+                      background: 'rgba(7, 14, 28, 0.78)',
+                      border: '1px solid rgba(255, 215, 0, 0.25)',
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '8px',
+                        marginBottom: '6px',
+                      }}
+                    >
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#ffd700' }}>
+                        CORRIDOR 0{idx + 1}
+                      </span>
+                      <code
+                        style={{
+                          fontSize: '11.5px',
+                          fontWeight: 700,
+                          color: '#00e5ff',
+                          background: 'rgba(0, 229, 255, 0.1)',
+                          padding: '2px 8px',
+                          borderRadius: '6px',
+                        }}
+                      >
+                        {corr.category}
+                      </code>
+                    </div>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#ffffff', margin: '0 0 5px' }}>
+                      {corr.name}
+                    </h3>
+                    <div style={{ fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.5 }}>
+                      {corr.walkFromPeak}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 3: CANONICAL VIBE TREND SIGNALS (TAXONOMY v1.0.0) */}
+          <section className="vi-section" style={{ paddingTop: '0.25rem', paddingBottom: '1.25rem' }}>
+            <div className="vi-category-block" style={{ padding: '2rem 2.25rem' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '0.75rem',
+                  marginBottom: '1.2rem',
+                }}
+              >
+                <div>
+                  <div
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      letterSpacing: '0.1em',
+                      textTransform: 'uppercase',
+                      color: '#34d399',
+                      marginBottom: '0.3rem',
+                    }}
+                  >
+                    SECTION 3 • CANONICAL VIBE TREND SIGNALS ({trends.period} — TAXONOMY {trends.taxonomyVersion})
+                  </div>
+                  <h2 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#ffffff', margin: 0 }}>
+                    Active Pulse, Core DNA &amp; Explicitly Inactive Signals
+                  </h2>
+                </div>
+                <span className="vi-data-pill">14 Core DNA + 6 Pulse Permanent IDs</span>
+              </div>
+
+              {/* 4-Pillar CAS Model Banner + Core DNA Leaders */}
+              {trends.casModelLabel && (
+                <div
+                  style={{
+                    marginBottom: '1.25rem',
+                    padding: '0.85rem 1.05rem',
+                    borderRadius: '12px',
+                    background: 'rgba(0, 229, 255, 0.07)',
+                    border: '1px solid rgba(0, 229, 255, 0.25)',
+                    fontSize: '0.82rem',
+                    color: '#e2e8f0',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '0.75rem',
+                  }}
+                >
+                  <div>
+                    <strong style={{ color: '#00e5ff' }}>Live CAS Audit ({trends.casAuditDate}):</strong>{' '}
+                    {trends.casModelLabel}
+                  </div>
+                  {Array.isArray(trends.coreDnaLeaders) && (
+                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                      {trends.coreDnaLeaders.map((leader) => (
+                        <span
+                          key={leader.id}
+                          style={{
+                            fontSize: '11.5px',
+                            fontWeight: 800,
+                            color: '#34d399',
+                            background: 'rgba(16, 185, 129, 0.14)',
+                            border: '1px solid rgba(16, 185, 129, 0.35)',
+                            padding: '3px 9px',
+                            borderRadius: '999px',
+                          }}
+                        >
+                          <code>{leader.id}</code> · CAS {leader.casScore}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Active Pulse Tags */}
+              <div style={{ marginBottom: '1.5rem' }}>
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em',
+                    color: '#34d399',
+                    marginBottom: '0.7rem',
+                  }}
+                >
+                  Active December Pulse Top 3 (rising):
+                </div>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                    gap: '1rem',
+                  }}
+                >
+                  {trends.activePulse.map((pulse) => (
+                    <div
+                      key={pulse.id}
+                      className="vi-diag-panel"
+                      style={{ border: '1px solid rgba(16, 185, 129, 0.3)' }}
+                    >
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '8px',
+                          marginBottom: '6px',
+                          flexWrap: 'wrap',
+                        }}
+                      >
+                        <code
+                          style={{
+                            fontSize: '12px',
+                            fontWeight: 800,
+                            color: '#34d399',
+                            background: 'rgba(16, 185, 129, 0.14)',
+                            padding: '2px 8px',
+                            borderRadius: '6px',
+                          }}
+                        >
+                          {pulse.id}
+                        </code>
+                        <span
+                          style={{
+                            fontSize: '11px',
+                            fontWeight: 900,
+                            textTransform: 'uppercase',
+                            color: '#00e5ff',
+                            letterSpacing: '0.06em',
+                          }}
+                        >
+                          {typeof pulse.casScore === 'number' ? `CAS ${pulse.casScore} · ` : ''}● {pulse.status}
+                        </span>
+                      </div>
+                      <h3 style={{ fontSize: '0.98rem', fontWeight: 800, color: '#ffffff', margin: '0 0 6px' }}>
+                        {pulse.label}
+                      </h3>
+                      <p style={{ fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.55, margin: '0 0 8px' }}>
+                        {pulse.evidence}
+                      </p>
+                      <div style={{ fontSize: '11.5px', color: '#94a3b8' }}>
+                        <strong>Sources:</strong> {pulse.sources.join(', ')}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Live Beat 04 Hype-vs-Intent Experiment Note */}
+              {trends.liveBeat04Experiment && (
+                <div
+                  style={{
+                    marginBottom: '1.5rem',
+                    padding: '1rem 1.2rem',
+                    borderRadius: '12px',
+                    background: 'rgba(255, 215, 0, 0.08)',
+                    border: '1px solid rgba(255, 215, 0, 0.3)',
+                    fontSize: '0.84rem',
+                    color: '#fef3c7',
+                    lineHeight: 1.55,
+                  }}
+                >
+                  <div style={{ fontSize: '11px', fontWeight: 800, color: '#ffd700', textTransform: 'uppercase', marginBottom: '4px' }}>
+                    {trends.liveBeat04Experiment.title}
+                  </div>
+                  <div>
+                    <code>{trends.liveBeat04Experiment.leftTag}</code> ({trends.liveBeat04Experiment.leftLabel}) vs.{' '}
+                    <code>{trends.liveBeat04Experiment.rightTag}</code> ({trends.liveBeat04Experiment.rightLabel}) —{' '}
+                    {trends.liveBeat04Experiment.summary}
+                  </div>
+                </div>
+              )}
+
+              {/* Active Core DNA Tags */}
+              <div style={{ marginBottom: '1.5rem' }}>
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em',
+                    color: '#00e5ff',
+                    marginBottom: '0.65rem',
+                  }}
+                >
+                  Active Core DNA Tags ({trends.activeCoreDna.length}):
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                  {trends.activeCoreDna.map((tag) => (
+                    <code
+                      key={tag}
+                      style={{
+                        fontSize: '12.5px',
+                        fontWeight: 700,
+                        color: '#e2e8f0',
+                        background: 'rgba(0, 229, 255, 0.1)',
+                        border: '1px solid rgba(0, 229, 255, 0.28)',
+                        padding: '5px 11px',
+                        borderRadius: '999px',
+                      }}
+                    >
+                      {tag}
+                    </code>
+                  ))}
+                </div>
+              </div>
+
+              {/* Explicitly Inactive / Silent Tags */}
+              <div>
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em',
+                    color: '#fb7185',
+                    marginBottom: '0.65rem',
+                  }}
+                >
+                  Explicitly Inactive / Silent Tags (Published to Prove Objective Rigour):
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                  {trends.inactiveSilentTags.map((tag) => (
+                    <code
+                      key={tag}
+                      style={{
+                        fontSize: '12.5px',
+                        fontWeight: 700,
+                        color: '#fda4af',
+                        background: 'rgba(244, 63, 94, 0.08)',
+                        border: '1px solid rgba(244, 63, 94, 0.28)',
+                        padding: '5px 11px',
+                        borderRadius: '999px',
+                      }}
+                    >
+                      {tag}
+                    </code>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 4: 3-SCORE METHODOLOGY, COMPLIANCE & GATING RULE */}
+          <section className="vi-section" style={{ paddingTop: '0.25rem', paddingBottom: '1rem' }}>
+            <div className="vi-category-block" style={{ padding: '2rem 2.25rem' }}>
+              <div
+                style={{
+                  fontSize: '11px',
+                  fontWeight: 800,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  color: '#00e5ff',
+                  marginBottom: '0.3rem',
+                }}
+              >
+                SECTION 4 • 3-SCORE MEASUREMENT FRAMEWORK &amp; B2B DATA GOVERNANCE
+              </div>
+              <h2 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#ffffff', margin: '0 0 1.15rem' }}>
+                CAS, CVIS &amp; CIS Signal Architecture
+              </h2>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))',
+                  gap: '1rem',
+                  marginBottom: '1.25rem',
+                }}
+              >
+                <div className="vi-diag-panel">
+                  <div style={{ fontSize: '12px', fontWeight: 900, color: '#00e5ff', marginBottom: '4px' }}>
+                    CAS — Cultural Attention Score
+                  </div>
+                  <p style={{ fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.55, margin: 0 }}>
+                    External search, editorial, events &amp; curated social attention. Strictly excludes Spotify
+                    analytics (per Spotify Developer Policy) and excludes Reddit from commercial B2B intelligence
+                    pending commercial API approval.
+                  </p>
+                </div>
+
+                <div className="vi-diag-panel">
+                  <div style={{ fontSize: '12px', fontWeight: 900, color: '#34d399', marginBottom: '4px' }}>
+                    CVIS — Confirmed Vibe Intent Score
+                  </div>
+                  <p style={{ fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.55, margin: 0 }}>
+                    First-party anonymised preference signals (Vibe Match binary Beat 01–04 choices, 6-slot Swaps,
+                    Likes, and Saves).
+                  </p>
+                </div>
+
+                <div className="vi-diag-panel">
+                  <div style={{ fontSize: '12px', fontWeight: 900, color: '#ffd700', marginBottom: '4px' }}>
+                    CIS — Commercial Intent Score
+                  </div>
+                  <p style={{ fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.55, margin: 0 }}>
+                    Time-qualified commercial intent (Add Dates, availability views, booking clicks, completed
+                    bookings — kept strictly distinct from CAS and CVIS).
+                  </p>
+                </div>
+              </div>
+
+              <div
+                style={{
+                  padding: '1rem 1.2rem',
+                  borderRadius: '12px',
+                  background: 'rgba(16, 185, 129, 0.07)',
+                  border: '1px solid rgba(16, 185, 129, 0.25)',
+                  fontSize: '0.83rem',
+                  color: '#e2e8f0',
+                  lineHeight: 1.58,
+                  marginBottom: '1.25rem',
+                }}
+              >
+                <strong style={{ color: '#34d399' }}>Public vs. Licensed B2B Gating Rule:</strong> The 6-axis sensory
+                baseline, dispersion corridors, active/silent taxonomy tags, and headline directional Hype vs. Intent
+                findings are published openly for SEO/GEO citation. Granular hotel-vs-hotel swap win matrices, CIS
+                conversion funnels, and raw DMO cohort exports remain private for licensed B2B clients.
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '1rem',
+                  paddingTop: '1rem',
+                  borderTop: '1px solid rgba(255,255,255,0.08)',
+                }}
+              >
+                <div style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
+                  Canonical Dataset <code>@id</code>:{' '}
+                  <code style={{ color: '#00e5ff' }}>https://atmosvibe.io/signatures/london/{area.slug}</code>
+                </div>
+                <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                  <Link
+                    to="/methodology"
+                    className="vi-action-btn-secondary"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <span>Read Full Methodology</span>
+                  </Link>
+                  <a
+                    href="/datasets/london-6-neighbourhoods-registry.json"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="vi-action-btn-secondary"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <span>Open Machine-Readable JSON Dataset ↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="vi-page">
       <script

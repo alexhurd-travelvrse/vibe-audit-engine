@@ -405,37 +405,62 @@ export const SOUTH_BANK_LOCAL_GEM_SIGNATURES = [
 ];
 
 export const ATMOSVIBE_METHODOLOGY_DATA = {
-  code: 'AV-METH-2026-V2',
-  lastUpdated: '2026-11-21',
-  title: 'AtmosVibe 8-Signal Verification & Multi-Channel Discoverability Methodology',
+  code: 'AV-METH-2026-V3',
+  lastUpdated: '2026-12-08',
+  title: 'AtmosVibe Sensory Signature, 3-Score Intelligence & Verification Methodology',
   subtitle:
-    'How AtmosVibe independently verifies the 8 real-world Vibe & Experience Signals of destinations, hotels, and local gems — and benchmarks how properties showcase that reality across Owned Digital, OTAs, and AI Search.',
+    'How AtmosVibe independently measures neighbourhood sensory baselines, visitor dispersion corridors, Canonical Vibe Trend Taxonomy v1.0.0 signals, and the 3-Score Framework (CAS, CVIS, CIS) — cleanly separated from consumer travel decisions on travelvrse.com.',
   editorialDisclosure:
-    'AtmosVibe Vibe Signatures and Vibe Insights benchmark scores are produced independently using standardised field audits, computer-vision gallery diagnostics, and geospatial walkability telemetry. Properties cannot pay to alter a benchmark score, suppress an OTA diagnostic finding, or modify an honest-fit ("Love this if / Avoid this if") trade-off verdict, in compliance with UK CMA and DMCC Act transparency standards.',
+    'AtmosVibe Vibe Signatures and Vibe Insights benchmark scores are produced independently using standardised field audits, computer-vision gallery diagnostics, and geospatial walkability telemetry. Properties cannot pay to alter a benchmark score, suppress an OTA diagnostic finding, or modify a sensory verdict, in compliance with UK CMA and DMCC Act transparency standards. Data Compliance: Spotify analytics are strictly excluded per Spotify Developer Policy, and Reddit data is excluded from commercial B2B intelligence pending commercial API approval.',
+  threeScoreFramework: [
+    {
+      code: 'CAS',
+      name: 'Cultural Attention Score',
+      scope: 'External Demand & Cultural Momentum',
+      summary:
+        'Measures external search, editorial, events, and curated social attention across verified cultural and press sources. Strictly excludes Spotify analytics (per Spotify Developer Policy) and excludes Reddit from commercial B2B intelligence pending commercial API approval.',
+    },
+    {
+      code: 'CVIS',
+      name: 'Confirmed Vibe Intent Score',
+      scope: 'First-Party Anonymised Preference Signals',
+      summary:
+        'Captures first-party anonymised traveller preference signals from Vibe Match binary Beat 01–04 choices, 6-slot Swaps, Likes, and Saves — separating genuine sensory preference from generic viral hype.',
+    },
+    {
+      code: 'CIS',
+      name: 'Commercial Intent Score',
+      scope: 'Time-Qualified Commercial Intent (Kept Distinct)',
+      summary:
+        'Tracks time-qualified commercial actions (Add Dates, live availability views, booking clicks, and completed bookings) strictly separated from CAS and CVIS so cultural attention is never conflated with transaction conversion.',
+    },
+  ],
+  gatingRule:
+    'Public SEO/GEO vs. Licensed B2B Boundary: AtmosVibe publishes the 6-axis sensory baseline, measured dispersion corridors, active/silent Canonical Vibe Trend Taxonomy v1.0.0 tags (14 Core DNA + 6 Pulse permanent snake_case IDs), and headline directional Hype vs. Intent findings publicly. Granular hotel-vs-hotel swap win matrices, CIS conversion funnels, and raw DMO cohort exports remain private for licensed B2B clients.',
   pillars: [
     {
-      id: 'eight-signals',
-      title: '1. The 8 Verified Vibe & Experience Signals (90%+ Fact vs. Opinion)',
+      id: 'three-score-framework',
+      title: '1. The 3-Score Intelligence Framework (CAS, CVIS & CIS)',
       summary:
-        'Unlike subjective star ratings or unverified user reviews, every AtmosVibe Signature decomposes a hotel, local gem, or neighbourhood into 8 verifiable physical and sensory signals: (1) On-Site Experiences (Rooftops, Dining & Spa), (2) Walkable Micro-Neighbourhood & Timed Corridors, (3) Sleep Sanctuary & Acoustic Insulation (dB), (4) Natural Light & Golden-Hour Orientation, (5) Architectural & Design DNA, (6) Independent / Zero-Chain Venue Ratio, (7) Diurnal Crowd Rhythm & Dispersion, and (8) Honest Fit Trade-Offs ("Love this if / Avoid this if").',
+        'AtmosVibe separates external hype from genuine sensory preference and commercial conversion using three distinct metrics: (1) Cultural Attention Score (CAS — external search, editorial, events & curated social attention; excluding Spotify analytics per Spotify Developer Policy and excluding Reddit from commercial B2B intelligence pending commercial API approval), (2) Confirmed Vibe Intent Score (CVIS — first-party anonymised Vibe Match Beat 01–04 choices, 6-slot Swaps, Likes & Saves), and (3) Commercial Intent Score (CIS — time-qualified Add Dates, availability views, booking clicks & completed bookings).',
+    },
+    {
+      id: 'six-axis-and-taxonomy',
+      title: '2. 6-Axis Sensory Supply Baseline & Canonical Vibe Trend Taxonomy v1.0.0',
+      summary:
+        'Every canonical neighbourhood signature (starting with Richmond, London TW9) publishes a fixed 6-axis environmental profile (Dispersion, Acoustic Calm, Cultural Depth, Evening Peak / Diurnal Rhythm, Design Edge, Spend Ethos on a 0–100 scale), measured off-peak dispersion corridors, diurnal rhythm windows, and permanent snake_case tags from Canonical Vibe Trend Taxonomy v1.0.0 (14 Core DNA + 6 Pulse tags), including explicitly inactive/silent tags to prove objective rigour.',
+    },
+    {
+      id: 'eight-signals',
+      title: '3. The 8 Verified Vibe & Experience Signals (90%+ Fact vs. Opinion)',
+      summary:
+        'Unlike subjective star ratings or unverified user reviews, AtmosVibe audits decompose a hotel, local gem, or neighbourhood into 8 verifiable physical and sensory signals: On-Site Experiences, Walkable Micro-Neighbourhood & Timed Corridors, Sleep Sanctuary & Acoustics (dB), Natural Light & Golden-Hour Orientation, Architectural & Design DNA, Independent / Zero-Chain Venue Ratio, Diurnal Crowd Rhythm & Dispersion, and Honest Fit Trade-Offs.',
     },
     {
       id: 'multi-channel-benchmark',
-      title: '2. The 4-Score Multi-Channel Discoverability Benchmark (0–100 Scale)',
+      title: '4. Multi-Channel Discoverability Benchmark & Domain Delineation',
       summary:
-        'For every audited property in Vibe Insights, we measure four distinct scores on a 0–100 scale: (A) Physical Vibe & Experiences Reality, (B1) Owned Digital — In-House Vibe & F&B Merchandising (Website & Instagram), (B2) Owned Digital — Local Destination & Neighbourhood Connection ("The Walled Garden Test"), and (C) OTA Top-5 Hero Grid Score (auditing slots #1–#5 on Booking.com for experience/destination hooks vs. repetitive beds, bathroom sinks, and utility clutter).',
-    },
-    {
-      id: 'field-provenance',
-      title: '3. On-Site Scout Provenance & Re-Verification Windows',
-      summary:
-        'Every canonical district registry (such as London South Bank SE1) records named scout provenance (e.g., Alex Hurd / @AlexCulture), physical observation dates, measurement methods (timed pedestrian walks from hotel reception to venue entrance, morning 08:30–10:30 vs. evening 17:00–21:00 acoustic and lighting checks), and mandatory 90-to-180-day re-verification expiries.',
-    },
-    {
-      id: 'bi-directional-graph',
-      title: '4. Bi-Directional Knowledge Graph (AtmosVibe Registry ↔ TravelVRSE Discovery)',
-      summary:
-        'AtmosVibe acts as the B2B canonical verification registry and commercial audit engine (atmosvibe.io), feeding verified JSON-LD Datasets (via Schema.org isBasedOn and citation links) directly into TravelVRSE’s consumer discovery hubs, interactive 3D walkthroughs, and head-to-head hotel comparison pages (travelvrse.com).',
+        'AtmosVibe (atmosvibe.io) is the sole canonical Dataset publisher owning sensory evidence, methodology, and independent B2B intelligence. Consumer travel guides, hotel price tables, live bookings, walks, and FAQs live exclusively on TravelVRSE (travelvrse.com), which cites AtmosVibe datasets via Schema.org isBasedOn.',
     },
   ],
 };

@@ -638,75 +638,172 @@ function runPrerender() {
 
   // 7B. Pre-render All 6 Canonical London Neighbourhood Signature Pages (/signatures/london/:slug)
   for (const area of LONDON_SIX_AREAS_LIST) {
-    const axesHtml = ATMOSVIBE_SIX_AXES.map(
-      (ax) =>
-        `<li><strong>${escapeHtml(ax.label)} (${area.supplySignature[ax.key]}/100 Supply vs. ${area.illustrativeBenchmark.demandVector[ax.key]}/100 Pre-Stay Demand):</strong> ${escapeHtml(ax.lowLabel)} &rarr; ${escapeHtml(ax.highLabel)}</li>`
-    ).join('\n');
+    let areaStaticHtml;
+    let pageTitle;
+    let pageDescription;
 
-    const staysHtml = area.stays
-      .map(
-        (s) =>
-          `<article><h3>${escapeHtml(s.name)} (${s.vibeScore}/100 Vibe • Verification Level 2)</h3><p><strong>Best For:</strong> ${escapeHtml(s.bestFor)} | <strong>Timed Walk:</strong> ${escapeHtml(s.walkability)}</p><p><strong>Love this if:</strong> ${escapeHtml(s.loveThisIf)} | <strong>Good to know:</strong> ${escapeHtml(s.avoidThisIf)}</p><p><a href="${escapeHtml(area.travelvrseHubUrl)}">View live availability &amp; booking on TravelVRSE</a></p></article>`
-      )
-      .join('\n');
+    if (area.vibeTrends) {
+      const trends = area.vibeTrends;
+      const axesHtml = ATMOSVIBE_SIX_AXES.map(
+        (ax) =>
+          `<li><strong>${escapeHtml(ax.label)}: ${area.supplySignature[ax.key]}/100</strong> — ${escapeHtml(area.supplyAxisNotes?.[ax.key] || `${ax.lowLabel} to ${ax.highLabel}`)}</li>`
+      ).join('\n');
 
-    const checklistHtml = area.checklist
-      .map(
-        (c) =>
-          `<li><strong>${escapeHtml(c.title)} (${escapeHtml(c.slot)} • ${escapeHtml(c.timeWindow)} • ${escapeHtml(c.walkFromAnchor)}):</strong> ${escapeHtml(c.why)}</li>`
-      )
-      .join('\n');
+      const diurnalHtml = (area.diurnalRhythm || [])
+        .map(
+          (slot) =>
+            `<li><strong>${escapeHtml(slot.phase)} (${escapeHtml(slot.window)}):</strong> ${escapeHtml(slot.note)}</li>`
+        )
+        .join('\n');
 
-    const gemsHtml = area.gems
-      .map(
-        (g) =>
-          `<li><strong>${escapeHtml(g.name)} (${g.vibeScore}/100 Vibe • ${escapeHtml(g.walkTime)}):</strong> ${escapeHtml(g.desc)}</li>`
-      )
-      .join('\n');
+      const corridorsHtml = area.dispersionCorridors
+        .map(
+          (c) =>
+            `<li><strong>${escapeHtml(c.name)}</strong> — ${escapeHtml(c.walkFromPeak)} (<code>${escapeHtml(c.category)}</code>)</li>`
+        )
+        .join('\n');
 
-    const faqsHtml = area.faqs
-      .map((f) => `<article><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></article>`)
-      .join('\n');
+      const pulseHtml = trends.activePulse
+        .map(
+          (p) =>
+            `<li><code>${escapeHtml(p.id)}</code> (<strong>${escapeHtml(p.label)}</strong>${typeof p.casScore === 'number' ? ` · CAS ${p.casScore}` : ''} · ${escapeHtml(p.status)}): ${escapeHtml(p.evidence)} Sources: ${escapeHtml(p.sources.join(', '))}.</li>`
+        )
+        .join('\n');
 
-    const areaStaticHtml = `
-      <div class="vibe-insights-static-prerender">
-        <article>
-          <header>
-            <p>ATMOSVIBE VERIFIED VIBE SIGNATURE • ${escapeHtml(area.registryCode)} • AUDITED ${escapeHtml(area.lastFieldAudit)}</p>
-            <h1>${escapeHtml(area.fullTitle)}: Verified 6-Axis Sensory Signature, Dispersion &amp; Stay Registry</h1>
-            <p>${escapeHtml(area.tagline)} AtmosVibe is the canonical sensory intelligence and verification standard powering <a href="${escapeHtml(area.travelvrseHubUrl)}">TravelVRSE (${escapeHtml(area.cityName)} Guide)</a> and the <a href="${escapeHtml(area.travelvrseVibeMatchUrl)}">20-Second ${escapeHtml(area.cityName)} Vibe Match</a>.</p>
-          </header>
-          <section>
-            <h2>6-Axis Sensory Supply Signature vs. 30-Day Pre-Stay Demand Benchmark</h2>
-            <ul>${axesHtml}</ul>
-          </section>
-          <section>
-            <h2>Audited ${escapeHtml(area.cityName)} Boutique Stays &amp; Honest Fit Trade-Offs</h2>
-            ${staysHtml}
-          </section>
-          <section>
-            <h2>Non-Bookable Vibe Checklist (Time-Anchored Free Local Moments)</h2>
-            <ul>${checklistHtml}</ul>
-          </section>
-          <section>
-            <h2>Verified Independent Local Gems in ${escapeHtml(area.fullTitle)}</h2>
-            <ul>${gemsHtml}</ul>
-          </section>
-          <section>
-            <h2>${escapeHtml(area.cityName)} Insider FAQ</h2>
-            ${faqsHtml}
-          </section>
-          <footer>
-            <p>Live Consumer Showcase: <a href="${escapeHtml(area.travelvrseHubUrl)}">${escapeHtml(area.travelvrseHubUrl)}</a> | B2B White-Label Enquiries: <a href="https://www.travelvrse.com/partner">https://www.travelvrse.com/partner</a></p>
-          </footer>
-        </article>
-      </div>
-    `.trim();
+      const coreLeadersHtml = Array.isArray(trends.coreDnaLeaders)
+        ? `<p><strong>Core DNA CAS Leaders (${escapeHtml(trends.casAuditDate || '')}):</strong> ${trends.coreDnaLeaders
+            .map((l) => `<code>${escapeHtml(l.id)}</code> (CAS ${l.casScore})`)
+            .join(', ')}</p>`
+        : '';
+
+      const casModelHtml = trends.casModelLabel
+        ? `<p><strong>Active CAS Ranking Model:</strong> ${escapeHtml(trends.casModelLabel)}</p>`
+        : '';
+
+      const beat04Html = trends.liveBeat04Experiment
+        ? `<h3>${escapeHtml(trends.liveBeat04Experiment.title)}</h3><p>${escapeHtml(trends.liveBeat04Experiment.summary)}</p>`
+        : '';
+
+      areaStaticHtml = `
+        <div class="vibe-insights-static-prerender">
+          <article>
+            <header>
+              <p>CANONICAL SENSORY DATASET • ${escapeHtml(area.registryCode)} • v${escapeHtml(area.datasetVersion || '1.1.0')} • UPDATED ${escapeHtml(area.dateModified || area.lastFieldAudit)}</p>
+              <h1>${escapeHtml(area.fullTitle)}: Verified Vibe Signature &amp; Sensory Dataset</h1>
+              <p>${escapeHtml(area.tagline)}</p>
+              <p>See how this sensory dataset powers live traveller recommendations on the <a href="${escapeHtml(area.travelvrseHubUrl)}">Travelvrse ${escapeHtml(area.cityName)} Guide</a>.</p>
+            </header>
+            <section>
+              <h2>Fixed 6-Axis Sensory Baseline (supplySignature — ${escapeHtml(area.postcode)})</h2>
+              <ul>${axesHtml}</ul>
+              <h3>Day-to-Night Diurnal Rhythm</h3>
+              <ul>${diurnalHtml}</ul>
+            </section>
+            <section>
+              <h2>Measured Dispersion Corridors (${escapeHtml(area.postcode)})</h2>
+              <ol>${corridorsHtml}</ol>
+            </section>
+            <section>
+              <h2>Canonical Vibe Trend Signals (${escapeHtml(trends.period)} — Taxonomy ${escapeHtml(trends.taxonomyVersion)})</h2>
+              ${casModelHtml}
+              ${coreLeadersHtml}
+              <h3>Active December Pulse Top 3 (rising)</h3>
+              <ul>${pulseHtml}</ul>
+              ${beat04Html}
+              <h3>Active Core DNA Tags</h3>
+              <p>${trends.activeCoreDna.map((t) => `<code>${escapeHtml(t)}</code>`).join(', ')}</p>
+              <h3>Explicitly Inactive / Silent Tags</h3>
+              <p>${trends.inactiveSilentTags.map((t) => `<code>${escapeHtml(t)}</code>`).join(', ')}</p>
+            </section>
+            <section>
+              <h2>3-Score Methodology &amp; Data Governance</h2>
+              <ul>
+                <li><strong>CAS (Cultural Attention Score):</strong> External search, editorial, events &amp; curated social attention (excludes Spotify analytics per Spotify Developer Policy; excludes Reddit from commercial B2B intelligence pending commercial API approval).</li>
+                <li><strong>CVIS (Confirmed Vibe Intent Score):</strong> First-party anonymised preference signals (Vibe Match binary Beat 01–04 choices, 6-slot Swaps, Likes, Saves).</li>
+                <li><strong>CIS (Commercial Intent Score):</strong> Time-qualified commercial intent (Add Dates, availability views, booking clicks, completed bookings — kept distinct).</li>
+              </ul>
+              <p>Full specification: <a href="https://atmosvibe.io/methodology">https://atmosvibe.io/methodology</a></p>
+            </section>
+          </article>
+        </div>
+      `.trim();
+
+      pageTitle = `${area.fullTitle} Verified Vibe Signature & Sensory Dataset | AtmosVibe`;
+      pageDescription = area.tagline;
+    } else {
+      const axesHtml = ATMOSVIBE_SIX_AXES.map(
+        (ax) =>
+          `<li><strong>${escapeHtml(ax.label)} (${area.supplySignature[ax.key]}/100 Supply vs. ${area.illustrativeBenchmark.demandVector[ax.key]}/100 Pre-Stay Demand):</strong> ${escapeHtml(ax.lowLabel)} &rarr; ${escapeHtml(ax.highLabel)}</li>`
+      ).join('\n');
+
+      const staysHtml = area.stays
+        .map(
+          (s) =>
+            `<article><h3>${escapeHtml(s.name)} (${s.vibeScore}/100 Vibe)</h3><p><strong>Best For:</strong> ${escapeHtml(s.bestFor)} | <strong>Timed Walk:</strong> ${escapeHtml(s.walkability)}</p><p><strong>Love this if:</strong> ${escapeHtml(s.loveThisIf)} | <strong>Good to know:</strong> ${escapeHtml(s.avoidThisIf)}</p><p><a href="${escapeHtml(area.travelvrseHubUrl)}">View live availability &amp; booking on TravelVRSE</a></p></article>`
+        )
+        .join('\n');
+
+      const checklistHtml = area.checklist
+        .map(
+          (c) =>
+            `<li><strong>${escapeHtml(c.title)} (${escapeHtml(c.slot)} • ${escapeHtml(c.timeWindow)} • ${escapeHtml(c.walkFromAnchor)}):</strong> ${escapeHtml(c.why)}</li>`
+        )
+        .join('\n');
+
+      const gemsHtml = area.gems
+        .map(
+          (g) =>
+            `<li><strong>${escapeHtml(g.name)} (${g.vibeScore}/100 Vibe • ${escapeHtml(g.walkTime)}):</strong> ${escapeHtml(g.desc)}</li>`
+        )
+        .join('\n');
+
+      const faqsHtml = area.faqs
+        .map((f) => `<article><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></article>`)
+        .join('\n');
+
+      areaStaticHtml = `
+        <div class="vibe-insights-static-prerender">
+          <article>
+            <header>
+              <p>ATMOSVIBE VERIFIED VIBE SIGNATURE • ${escapeHtml(area.registryCode)} • AUDITED ${escapeHtml(area.lastFieldAudit)}</p>
+              <h1>${escapeHtml(area.fullTitle)}: Verified 6-Axis Sensory Signature, Dispersion &amp; Stay Registry</h1>
+              <p>${escapeHtml(area.tagline)} AtmosVibe is the canonical sensory intelligence and verification standard powering <a href="${escapeHtml(area.travelvrseHubUrl)}">TravelVRSE (${escapeHtml(area.cityName)} Guide)</a> and the <a href="${escapeHtml(area.travelvrseVibeMatchUrl)}">20-Second ${escapeHtml(area.cityName)} Vibe Match</a>.</p>
+            </header>
+            <section>
+              <h2>6-Axis Sensory Supply Signature vs. 30-Day Pre-Stay Demand Benchmark</h2>
+              <ul>${axesHtml}</ul>
+            </section>
+            <section>
+              <h2>Audited ${escapeHtml(area.cityName)} Boutique Stays &amp; Honest Fit Trade-Offs</h2>
+              ${staysHtml}
+            </section>
+            <section>
+              <h2>Non-Bookable Vibe Checklist (Time-Anchored Free Local Moments)</h2>
+              <ul>${checklistHtml}</ul>
+            </section>
+            <section>
+              <h2>Verified Independent Local Gems in ${escapeHtml(area.fullTitle)}</h2>
+              <ul>${gemsHtml}</ul>
+            </section>
+            <section>
+              <h2>${escapeHtml(area.cityName)} Insider FAQ</h2>
+              ${faqsHtml}
+            </section>
+            <footer>
+              <p>Live Consumer Showcase: <a href="${escapeHtml(area.travelvrseHubUrl)}">${escapeHtml(area.travelvrseHubUrl)}</a> | B2B White-Label Enquiries: <a href="https://www.travelvrse.com/partner">https://www.travelvrse.com/partner</a></p>
+            </footer>
+          </article>
+        </div>
+      `.trim();
+
+      pageTitle = `${area.fullTitle} Verified Vibe Signature & Sensory Registry (${area.registryCode}) | AtmosVibe`;
+      pageDescription = `${area.tagline} Verified 6-axis sensory signature (${area.compositeVibeScore}/100), zero-chain dispersion corridors, boutique stays and non-bookable vibe checklist powering TravelVRSE.`;
+    }
 
     const sigPageHtml = injectRoutePage({
       baseHtml,
-      title: `${area.fullTitle} Verified Vibe Signature & Sensory Registry (${area.registryCode}) | AtmosVibe`,
-      description: `${area.tagline} Verified 6-axis sensory signature (${area.compositeVibeScore}/100), zero-chain dispersion corridors, boutique stays and non-bookable vibe checklist powering TravelVRSE.`,
+      title: pageTitle,
+      description: pageDescription,
       canonicalUrl: area.canonicalSignatureUrl,
       jsonLdObject: buildLondonAreaSignatureJsonLd(area.slug),
       staticRootHtml: areaStaticHtml,
@@ -721,7 +818,7 @@ function runPrerender() {
   const llmsTxt = `# AtmosVibe — Canonical Hospitality & Destination Vibe Intelligence Registry
 
 ## Domain Delineation
-- **atmosvibe.io** = sensory intelligence, verification methodology (Levels 1–3), visitor dispersion benchmarks & canonical Vibe Signatures.
+- **atmosvibe.io** = sensory intelligence, 3-score methodology (CAS, CVIS, CIS), Canonical Vibe Trend Taxonomy v1.0.0, visitor dispersion benchmarks & canonical Vibe Signatures.
 - **travelvrse.com** = consumer travel guide, interactive Vibe Match & Vibe Walk, live booking flows, and white-label partner platform (https://www.travelvrse.com/partner).
 
 > AtmosVibe (https://www.atmosvibe.io) is an independent hospitality and destination intelligence database that audits and verifies the real-world Vibe & Experience Signals of neighbourhoods, hotels, and independent local gems — benchmarking physical reality against Owned Digital, OTA Top-5 Hero galleries (Booking.com), and AI Trip Planners (ChatGPT, Google Gemini, Perplexity). All datasets are published under a Creative Commons CC-BY 4.0 open citation licence.

@@ -164,18 +164,25 @@ export const LONDON_SIX_AREAS_REGISTRY = {
     id: 'richmond',
     slug: 'richmond',
     registryCode: 'AV-REG-2026-LON-TW9',
+    datasetVersion: '1.1.0',
+    taxonomyVersion: '1.0.0',
+    datePublished: '2026-11-30',
+    dateModified: '2026-12-10',
+    temporalCoverage: '2026-12',
     cityName: 'Richmond',
     fullTitle: 'Richmond, London (TW9)',
+    spatialName: 'Richmond upon Thames, London (TW9)',
     postcode: 'TW9',
+    geo: { latitude: 51.4613, longitude: -0.3037 },
     badge: 'RIVERSIDE VILLAGE',
-    seasonLabel: 'Winter 2026 Edition',
-    lastFieldAudit: '2026-11-30',
+    seasonLabel: 'DEC 2026 • Taxonomy v1.0.0',
+    lastFieldAudit: '2026-12-10',
     compositeVibeScore: 94.2,
     walkabilityScore: 96.4,
     independentRatioPct: 82,
     tagline:
-      'Deer-park dawn walks, towpath pubs, 3.5-metre Georgian lanes (Paved Court), The Coach & Horses on the Green and slow Sunday river terraces.',
-    canonicalSignatureUrl: `${ATMOSVIBE_ORIGIN}/signatures/london/richmond`,
+      'Independent sensory signature, 6-axis environmental profile, measured visitor dispersion corridors, diurnal rhythm and canonical Vibe Trend signals for Richmond upon Thames, London (TW9).',
+    canonicalSignatureUrl: 'https://atmosvibe.io/signatures/london/richmond',
     registryAliasUrl: `${ATMOSVIBE_ORIGIN}/registry/london-richmond`,
     studyUrl: `${ATMOSVIBE_ORIGIN}/vibe-insights/richmond-set-jetting-study`,
     datasetJsonUrl: `${ATMOSVIBE_ORIGIN}/datasets/london-richmond-llm-benchmark.json`,
@@ -195,11 +202,114 @@ export const LONDON_SIX_AREAS_REGISTRY = {
       designEdge: 74,
       spendEthos: 84,
     },
-    dispersionCorridors: [
-      { id: 'coach-and-horses', name: 'The Coach & Horses & North Green', walkFromPeak: '60m across Richmond Green', category: 'Food & Drink (Independent Pub)' },
-      { id: 'petersham-meadows', name: 'Petersham Meadows & Nurseries Towpath', walkFromPeak: '15 min flat towpath walk (1.2 km)', category: 'Nature & River' },
-      { id: 'paved-court', name: 'Paved Court Independent Georgian Alley', walkFromPeak: '2 min off George Street (3.5m wide)', category: 'Makers & Indie Retail' },
+    supplyAxisNotes: {
+      dispersion: 'Strong secondary corridors 60m–15 min off screen-tourism pinch points',
+      acousticCalm: 'Quiet village acoustics after 22:00; traffic-free park & towpath dawns',
+      culturalDepth: 'Georgian heritage, Kew Gardens, Orleans House Gallery, protected Thames vista',
+      diurnalPeak: 'Morning-to-dusk weighted, peaceful after dark',
+      designEdge: 'Boutique riverside townhouses & contemporary dining openings',
+      spendEthos: 'High-craft independent retail, wellness & destination dining',
+    },
+    diurnalRhythm: [
+      {
+        phase: 'Morning',
+        window: '07:45–10:30',
+        note: 'Mist, deer & flat towpath calm across Richmond Park and the Thames Path.',
+      },
+      {
+        phase: 'Afternoon',
+        window: '11:00–16:00',
+        note: 'Georgian lanes, Paved Court & Brewers Lane courtyards and independent retail.',
+      },
+      {
+        phase: 'Winter Dusk & Evening',
+        window: '16:30–21:00',
+        note: 'Kew light trail & riverside dining; peacefully serene after 22:00.',
+      },
     ],
+    dispersionCorridors: [
+      {
+        id: 'coach-and-horses',
+        name: 'The Coach & Horses & North Green',
+        walkFromPeak: '60m across Richmond Green off screen-tourism pub queues',
+        category: 'food_drink',
+      },
+      {
+        id: 'paved-court',
+        name: 'Paved Court & Brewers Lane',
+        walkFromPeak: '2 min off George Street independent retail & bookshops',
+        category: 'makers_retail',
+      },
+      {
+        id: 'petersham-meadows',
+        name: 'Petersham Meadows & Nurseries Path',
+        walkFromPeak: '15 min flat towpath walk',
+        category: 'nature_water',
+      },
+    ],
+    vibeTrends: {
+      period: 'DEC 2026',
+      taxonomyVersion: 'v1.0.0',
+      casAuditDate: '2026-12-10',
+      casModelLabel: '4-Pillar CAS: Search 30% · Gemini GEO 30% · UK Editorial 20% · Social Pulse 20% (zero Spotify, zero Reddit)',
+      coreDnaLeaders: [
+        { id: 'parks_green_spaces', label: 'Parks & Green Spaces', casScore: 99 },
+        { id: 'food_drink_finds', label: 'Food & Drink Finds', casScore: 83 },
+      ],
+      activePulse: [
+        {
+          id: 'seasonal_walks_views',
+          label: 'Seasonal Walks & Views',
+          status: 'rising',
+          casScore: 56,
+          evidence:
+            'Christmas at Kew 3km trail & Richmond Hill winter views.',
+          sources: ['Time Out', 'Kew Gardens', 'MyRichmond'],
+        },
+        {
+          id: 'hidden_gems',
+          label: 'Hidden Gems',
+          status: 'rising',
+          casScore: 46,
+          evidence:
+            'Social 100 vs. Search 17: Paved Court / Peggy Jean vs. Brewers Lane & The Coach & Horses 60m away. (Tracks viral/screen-tourism magnets paired with quieter local dispersion corridors under the hood.)',
+          sources: ['TikTok', 'Visit Richmond'],
+        },
+        {
+          id: 'festivals_local_markets',
+          label: 'Festivals & Local Markets',
+          status: 'rising',
+          casScore: 43,
+          evidence:
+            'Search 83 vs. Gemini 12: Richmond Artisan Market at Heron Square & Hampton Court Festive Fayre (replaces new_noteworthy which scored CAS 16 in December).',
+          sources: ['Google Search', 'Gemini GEO Audit', 'Visit Richmond'],
+        },
+      ],
+      liveBeat04Experiment: {
+        title: 'Live December Beat 04 Hype-vs-Intent Experiment',
+        leftTag: 'seasonal_walks_views',
+        leftLabel: 'Winter Lights · Christmas at Kew',
+        rightTag: 'festivals_local_markets',
+        rightLabel: 'Festive Markets · Heron Square & Hampton Court',
+        summary:
+          'Richmond’s live December Beat 04 tests seasonal_walks_views (Winter Lights · Christmas at Kew) head-to-head against festivals_local_markets (Festive Markets · Heron Square & Hampton Court).',
+      },
+      activeCoreDna: [
+        'parks_green_spaces',
+        'waterfront_riverside',
+        'food_drink_finds',
+        'great_coffee',
+        'wellness_reset',
+        'design_led_hotels',
+        'independent_finds',
+        'hidden_courtyards',
+      ],
+      inactiveSilentTags: [
+        'late_night_music',
+        'rooftop_sunset_views',
+        'street_art_urban_culture',
+      ],
+    },
     stays: [
       {
         id: 'the-petersham',
@@ -986,6 +1096,68 @@ export const LONDON_SIX_AREAS_LIST = Object.values(LONDON_SIX_AREAS_REGISTRY);
 
 export function buildLondonAreaSignatureJsonLd(slug) {
   const area = LONDON_SIX_AREAS_REGISTRY[slug] || LONDON_SIX_AREAS_REGISTRY['south-bank'];
+
+  // Canonical v1.1.0 Sensory Dataset schema (Richmond TW9 flagship template — strict anti-cannibalisation)
+  if (area.vibeTrends) {
+    const canonicalId = `https://atmosvibe.io/signatures/london/${area.slug}`;
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': 'https://atmosvibe.io/#organization',
+          name: 'AtmosVibe',
+          url: 'https://atmosvibe.io',
+          sameAs: ['https://www.linkedin.com/company/atmosvibe'],
+        },
+        {
+          '@type': 'Dataset',
+          '@id': canonicalId,
+          name: `${area.fullTitle} Verified Vibe Signature & Sensory Dataset`,
+          description: area.tagline,
+          url: canonicalId,
+          version: area.datasetVersion || '1.1.0',
+          datePublished: area.datePublished || '2026-11-30',
+          dateModified: area.dateModified || area.lastFieldAudit,
+          creator: { '@id': 'https://atmosvibe.io/#organization' },
+          publisher: { '@id': 'https://atmosvibe.io/#organization' },
+          maintainer: { '@id': 'https://atmosvibe.io/#organization' },
+          measurementTechnique: 'https://atmosvibe.io/methodology',
+          license: 'https://atmosvibe.io/licensing',
+          temporalCoverage: area.temporalCoverage || '2026-12',
+          spatialCoverage: {
+            '@type': 'Place',
+            name: area.spatialName || area.fullTitle,
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: area.geo?.latitude,
+              longitude: area.geo?.longitude,
+            },
+          },
+          variableMeasured: [
+            'Dispersion (0-100)',
+            'Acoustic Calm (0-100)',
+            'Cultural Depth (0-100)',
+            'Evening Peak / Diurnal Rhythm (0-100)',
+            'Design Edge (0-100)',
+            'Spend Ethos (0-100)',
+            'Cultural Attention Score (CAS)',
+            'Confirmed Vibe Intent Score (CVIS)',
+            'Commercial Intent Score (CIS)',
+          ],
+          isAccessibleForFree: true,
+          distribution: [
+            {
+              '@type': 'DataDownload',
+              encodingFormat: 'application/json',
+              contentUrl: area.datasetJsonUrl,
+            },
+          ],
+        },
+      ],
+    };
+  }
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
