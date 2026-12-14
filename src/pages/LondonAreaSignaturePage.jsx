@@ -214,6 +214,19 @@ export default function LondonAreaSignaturePage({ forcedSlug }) {
                   >
                     Travelvrse →
                   </a>
+                  {area.travelvrseVibeMatchUrl && (
+                    <>
+                      {' · '}
+                      <a
+                        href={area.travelvrseVibeMatchUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: '#cbd5e1', fontWeight: 700, textDecoration: 'underline' }}
+                      >
+                        20-Sec Vibe Match →
+                      </a>
+                    </>
+                  )}
                 </span>
                 <span style={{ fontSize: '11.5px', color: '#94a3b8', fontWeight: 600 }}>
                   Spatial: {area.spatialName || area.fullTitle} ({area.geo?.latitude}, {area.geo?.longitude})
@@ -423,6 +436,35 @@ export default function LondonAreaSignaturePage({ forcedSlug }) {
                   </div>
                 ))}
               </div>
+
+              {area.travelvrseNonTouristyZonesUrl && (
+                <div
+                  style={{
+                    marginTop: '1.1rem',
+                    paddingTop: '0.95rem',
+                    borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.75rem',
+                  }}
+                >
+                  <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
+                    Consumer experience powered by these dispersion corridors:
+                  </span>
+                  <a
+                    href={area.travelvrseNonTouristyZonesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="vi-action-btn-secondary"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <span>Explore Non-Touristy {area.cityName} Zones on TravelVRSE</span>
+                    <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              )}
             </div>
           </section>
 

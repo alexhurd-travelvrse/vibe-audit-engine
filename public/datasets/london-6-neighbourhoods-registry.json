@@ -77,7 +77,8 @@
       "registryAliasUrl": "https://www.atmosvibe.io/registry/london-south-bank",
       "datasetJsonUrl": "https://www.atmosvibe.io/datasets/london-south-bank-registry.json",
       "travelvrseHubUrl": "https://www.travelvrse.com/destinations/london/south-bank",
-      "travelvrseVibeMatchUrl": "https://www.travelvrse.com/pull/southbank",
+      "travelvrseNonTouristyZonesUrl": "https://www.travelvrse.com/destinations/london/south-bank/non-touristy-zones",
+      "travelvrseVibeMatchUrl": "https://www.travelvrse.com/vibe-match/south-bank",
       "travelvrseVibeWalkUrl": "https://www.travelvrse.com/play/sea-containers",
       "leadScout": {
         "name": "Alex Hurd",
@@ -425,6 +426,7 @@
       "studyUrl": "https://www.atmosvibe.io/vibe-insights/richmond-set-jetting-study",
       "datasetJsonUrl": "https://www.atmosvibe.io/datasets/london-richmond-llm-benchmark.json",
       "travelvrseHubUrl": "https://www.travelvrse.com/destinations/london/richmond",
+      "travelvrseNonTouristyZonesUrl": "https://www.travelvrse.com/destinations/london/richmond/non-touristy-zones",
       "travelvrseVibeMatchUrl": "https://www.travelvrse.com/vibe-match/richmond",
       "leadScout": {
         "name": "Alex Hurd",
@@ -765,6 +767,7 @@
       "registryAliasUrl": "https://www.atmosvibe.io/registry/london-fulham-putney",
       "datasetJsonUrl": "https://www.atmosvibe.io/datasets/london-6-neighbourhoods-registry.json",
       "travelvrseHubUrl": "https://www.travelvrse.com/destinations/london/fulham-putney",
+      "travelvrseNonTouristyZonesUrl": "https://www.travelvrse.com/destinations/london/fulham-putney/non-touristy-zones",
       "travelvrseVibeMatchUrl": "https://www.travelvrse.com/vibe-match/fulham-putney",
       "leadScout": {
         "name": "Alex Hurd",
@@ -1051,6 +1054,7 @@
       "registryAliasUrl": "https://www.atmosvibe.io/registry/london-borough-bermondsey",
       "datasetJsonUrl": "https://www.atmosvibe.io/datasets/london-6-neighbourhoods-registry.json",
       "travelvrseHubUrl": "https://www.travelvrse.com/destinations/london/borough-bermondsey",
+      "travelvrseNonTouristyZonesUrl": "https://www.travelvrse.com/destinations/london/borough-bermondsey/non-touristy-zones",
       "travelvrseVibeMatchUrl": "https://www.travelvrse.com/vibe-match/borough-bermondsey",
       "leadScout": {
         "name": "Alex Hurd",
@@ -1332,6 +1336,7 @@
       "registryAliasUrl": "https://www.atmosvibe.io/registry/london-soho",
       "datasetJsonUrl": "https://www.atmosvibe.io/datasets/london-6-neighbourhoods-registry.json",
       "travelvrseHubUrl": "https://www.travelvrse.com/destinations/london/soho",
+      "travelvrseNonTouristyZonesUrl": "https://www.travelvrse.com/destinations/london/soho/non-touristy-zones",
       "travelvrseVibeMatchUrl": "https://www.travelvrse.com/vibe-match/soho",
       "leadScout": {
         "name": "Alex Hurd",
@@ -1613,6 +1618,7 @@
       "registryAliasUrl": "https://www.atmosvibe.io/registry/london-shoreditch",
       "datasetJsonUrl": "https://www.atmosvibe.io/datasets/london-6-neighbourhoods-registry.json",
       "travelvrseHubUrl": "https://www.travelvrse.com/destinations/london/shoreditch",
+      "travelvrseNonTouristyZonesUrl": "https://www.travelvrse.com/destinations/london/shoreditch/non-touristy-zones",
       "travelvrseVibeMatchUrl": "https://www.travelvrse.com/vibe-match/shoreditch",
       "leadScout": {
         "name": "Alex Hurd",

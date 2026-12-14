@@ -230,6 +230,81 @@ export default function MethodologyPage() {
               </div>
             )}
 
+            {/* Canonical Experience Mode Taxonomy v2.0 */}
+            {Array.isArray(ATMOSVIBE_METHODOLOGY_DATA.experienceTaxonomyV2) && (
+              <div style={{ marginBottom: '2rem' }}>
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    letterSpacing: '0.1em',
+                    textTransform: 'uppercase',
+                    color: '#a78bfa',
+                    marginBottom: '0.75rem',
+                  }}
+                >
+                  CANONICAL EXPERIENCE MODE TAXONOMY v2.0 (7 EXPERIENCE MODES + ORTHOGONAL LAYERS)
+                </div>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+                    gap: '0.75rem',
+                    marginBottom: '0.85rem',
+                  }}
+                >
+                  {ATMOSVIBE_METHODOLOGY_DATA.experienceTaxonomyV2.map((mode) => (
+                    <div key={mode.id} className="vi-diag-panel" style={{ padding: '0.95rem 1.1rem', border: '1px solid rgba(167, 139, 250, 0.25)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                        <span style={{ fontSize: '0.92rem', fontWeight: 800, color: '#ffffff' }}>{mode.label}</span>
+                        <code style={{ fontSize: '11px', color: '#c4b5fd', fontWeight: 800 }}>{mode.id}</code>
+                      </div>
+                      <p style={{ fontSize: '0.79rem', color: '#cbd5e1', lineHeight: 1.48, margin: 0 }}>{mode.summary}</p>
+                    </div>
+                  ))}
+                </div>
+                {ATMOSVIBE_METHODOLOGY_DATA.separatedAxesNote && (
+                  <p style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.55, margin: 0 }}>
+                    {ATMOSVIBE_METHODOLOGY_DATA.separatedAxesNote}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* 5-Pillar Vibe Signature Specification */}
+            {Array.isArray(ATMOSVIBE_METHODOLOGY_DATA.fivePillarSignature) && (
+              <div style={{ marginBottom: '2rem' }}>
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    letterSpacing: '0.1em',
+                    textTransform: 'uppercase',
+                    color: '#34d399',
+                    marginBottom: '0.75rem',
+                  }}
+                >
+                  5-PILLAR VIBE SIGNATURE SPECIFICATION (STAYS · PLACES · NON-TOURISTY ZONES)
+                </div>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(215px, 1fr))',
+                    gap: '0.75rem',
+                  }}
+                >
+                  {ATMOSVIBE_METHODOLOGY_DATA.fivePillarSignature.map((item) => (
+                    <div key={item.pillar} className="vi-diag-panel" style={{ padding: '0.95rem 1.1rem', border: '1px solid rgba(52, 211, 153, 0.24)' }}>
+                      <div style={{ fontSize: '12px', fontWeight: 900, color: '#34d399', marginBottom: '4px' }}>
+                        {item.pillar}
+                      </div>
+                      <p style={{ fontSize: '0.79rem', color: '#cbd5e1', lineHeight: 1.48, margin: 0 }}>{item.summary}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div style={{ display: 'grid', gap: '1.15rem' }}>
               {ATMOSVIBE_METHODOLOGY_DATA.pillars.map((pillar) => (
                 <div key={pillar.id} className="vi-diag-panel" style={{ padding: '1.35rem 1.5rem' }}>

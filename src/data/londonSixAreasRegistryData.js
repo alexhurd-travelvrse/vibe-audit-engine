@@ -60,7 +60,8 @@ export const LONDON_SIX_AREAS_REGISTRY = {
     registryAliasUrl: `${ATMOSVIBE_ORIGIN}/registry/london-south-bank`,
     datasetJsonUrl: `${ATMOSVIBE_ORIGIN}/datasets/london-south-bank-registry.json`,
     travelvrseHubUrl: `${TRAVELVRSE_ORIGIN}/destinations/london/south-bank`,
-    travelvrseVibeMatchUrl: `${TRAVELVRSE_ORIGIN}/pull/southbank`,
+    travelvrseNonTouristyZonesUrl: `${TRAVELVRSE_ORIGIN}/destinations/london/south-bank/non-touristy-zones`,
+    travelvrseVibeMatchUrl: `${TRAVELVRSE_ORIGIN}/vibe-match/south-bank`,
     travelvrseVibeWalkUrl: `${TRAVELVRSE_ORIGIN}/play/sea-containers`,
     leadScout: {
       name: 'Alex Hurd',
@@ -272,6 +273,7 @@ export const LONDON_SIX_AREAS_REGISTRY = {
     studyUrl: `${ATMOSVIBE_ORIGIN}/vibe-insights/richmond-set-jetting-study`,
     datasetJsonUrl: `${ATMOSVIBE_ORIGIN}/datasets/london-richmond-llm-benchmark.json`,
     travelvrseHubUrl: `${TRAVELVRSE_ORIGIN}/destinations/london/richmond`,
+    travelvrseNonTouristyZonesUrl: `${TRAVELVRSE_ORIGIN}/destinations/london/richmond/non-touristy-zones`,
     travelvrseVibeMatchUrl: `${TRAVELVRSE_ORIGIN}/vibe-match/richmond`,
     leadScout: {
       name: 'Alex Hurd',
@@ -582,6 +584,7 @@ export const LONDON_SIX_AREAS_REGISTRY = {
     registryAliasUrl: `${ATMOSVIBE_ORIGIN}/registry/london-fulham-putney`,
     datasetJsonUrl: `${ATMOSVIBE_ORIGIN}/datasets/london-6-neighbourhoods-registry.json`,
     travelvrseHubUrl: `${TRAVELVRSE_ORIGIN}/destinations/london/fulham-putney`,
+    travelvrseNonTouristyZonesUrl: `${TRAVELVRSE_ORIGIN}/destinations/london/fulham-putney/non-touristy-zones`,
     travelvrseVibeMatchUrl: `${TRAVELVRSE_ORIGIN}/vibe-match/fulham-putney`,
     leadScout: {
       name: 'Alex Hurd',
@@ -812,6 +815,7 @@ export const LONDON_SIX_AREAS_REGISTRY = {
     registryAliasUrl: `${ATMOSVIBE_ORIGIN}/registry/london-borough-bermondsey`,
     datasetJsonUrl: `${ATMOSVIBE_ORIGIN}/datasets/london-6-neighbourhoods-registry.json`,
     travelvrseHubUrl: `${TRAVELVRSE_ORIGIN}/destinations/london/borough-bermondsey`,
+    travelvrseNonTouristyZonesUrl: `${TRAVELVRSE_ORIGIN}/destinations/london/borough-bermondsey/non-touristy-zones`,
     travelvrseVibeMatchUrl: `${TRAVELVRSE_ORIGIN}/vibe-match/borough-bermondsey`,
     leadScout: {
       name: 'Alex Hurd',
@@ -1041,6 +1045,7 @@ export const LONDON_SIX_AREAS_REGISTRY = {
     registryAliasUrl: `${ATMOSVIBE_ORIGIN}/registry/london-soho`,
     datasetJsonUrl: `${ATMOSVIBE_ORIGIN}/datasets/london-6-neighbourhoods-registry.json`,
     travelvrseHubUrl: `${TRAVELVRSE_ORIGIN}/destinations/london/soho`,
+    travelvrseNonTouristyZonesUrl: `${TRAVELVRSE_ORIGIN}/destinations/london/soho/non-touristy-zones`,
     travelvrseVibeMatchUrl: `${TRAVELVRSE_ORIGIN}/vibe-match/soho`,
     leadScout: {
       name: 'Alex Hurd',
@@ -1270,6 +1275,7 @@ export const LONDON_SIX_AREAS_REGISTRY = {
     registryAliasUrl: `${ATMOSVIBE_ORIGIN}/registry/london-shoreditch`,
     datasetJsonUrl: `${ATMOSVIBE_ORIGIN}/datasets/london-6-neighbourhoods-registry.json`,
     travelvrseHubUrl: `${TRAVELVRSE_ORIGIN}/destinations/london/shoreditch`,
+    travelvrseNonTouristyZonesUrl: `${TRAVELVRSE_ORIGIN}/destinations/london/shoreditch/non-touristy-zones`,
     travelvrseVibeMatchUrl: `${TRAVELVRSE_ORIGIN}/vibe-match/shoreditch`,
     leadScout: {
       name: 'Alex Hurd',

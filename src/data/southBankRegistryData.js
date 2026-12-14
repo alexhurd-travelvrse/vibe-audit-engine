@@ -405,11 +405,11 @@ export const SOUTH_BANK_LOCAL_GEM_SIGNATURES = [
 ];
 
 export const ATMOSVIBE_METHODOLOGY_DATA = {
-  code: 'AV-METH-2026-V3.1',
-  lastUpdated: '2026-12-10',
+  code: 'AV-METH-2026-V3.2',
+  lastUpdated: '2026-12-14',
   title: 'AtmosVibe Sensory Signature, 4-Pillar CAS & 3-Score Intelligence Methodology',
   subtitle:
-    'How AtmosVibe independently measures neighbourhood sensory baselines, visitor dispersion corridors, Canonical Vibe Trend Taxonomy v1.0.0 signals (14 Core DNA + 6 Pulse permanent snake_case IDs including hidden_gems), the live 4-Pillar CAS model, and the 3-Score Framework (CAS, CVIS, CIS) — cleanly separated from consumer travel decisions on travelvrse.com.',
+    'How AtmosVibe independently measures neighbourhood sensory baselines, visitor dispersion corridors, Canonical Experience Mode Taxonomy v2.0 (7 modes + orthogonal Iconic↔Insider dial & Stay Aesthetic/Soft-Exclusion axes), 5-Pillar Vibe Signatures, Canonical Vibe Trend Taxonomy v1.0.0 signals (14 Core DNA + 6 Pulse permanent snake_case IDs including hidden_gems), the live 4-Pillar CAS model, and the 3-Score Framework (CAS, CVIS, CIS) — cleanly separated from consumer travel decisions on travelvrse.com.',
   editorialDisclosure:
     'AtmosVibe Vibe Signatures and Vibe Insights benchmark scores are produced independently using standardised field audits, computer-vision gallery diagnostics, and geospatial walkability telemetry. Properties cannot pay to alter a benchmark score, suppress an OTA diagnostic finding, or modify a sensory verdict, in compliance with UK CMA and DMCC Act transparency standards. Data Compliance: Spotify analytics are strictly excluded per Spotify Developer Policy, and Reddit data is excluded from commercial B2B intelligence pending commercial API approval.',
   casFourPillars: [
@@ -451,8 +451,26 @@ export const ATMOSVIBE_METHODOLOGY_DATA = {
     { level: 'L7', name: 'Prebook / Checkout Intent Click', bucket: 'CIS', detail: 'Rate selection and prebook initiation on a verified stay.' },
     { level: 'L8', name: 'Completed Verified Stay & Post-Stay Dispersion', bucket: 'CIS', detail: 'Confirmed reservation and real-world neighbourhood dispersion outcome (highest behavioural truth).' },
   ],
+  experienceTaxonomyV2: [
+    { id: 'unwind', label: 'Unwind', summary: 'Restoration, quiet calm, low acoustic load and unhurried pace — without forcing solitude.' },
+    { id: 'awe', label: 'Awe', summary: 'Wonder, architectural scale, dramatic vantage points and lasting emotional impact.' },
+    { id: 'play', label: 'Play', summary: 'Participatory fun, hands-on creativity and spontaneity — kept strictly distinct from alcohol-led nightlife.' },
+    { id: 'connect', label: 'Connect', summary: 'Belonging, warm community energy and shared local life — companion-agnostic (works solo or in groups).' },
+    { id: 'nostalgia', label: 'Nostalgia', summary: 'Heritage character, vinyl/bookshops and timeless atmosphere — weighted separately for discovery (nostalgiaDiscoveryFit) vs stays (nostalgiaStayFit).' },
+    { id: 'curiosity', label: 'Curiosity', summary: 'Epistemic discovery, hidden courtyards, maker studios and unexpected neighbourhood culture.' },
+    { id: 'expressive', label: 'Style & Scene', summary: 'Distinctive visual identity, tactile design language and expressive cultural atmosphere.' },
+  ],
+  separatedAxesNote:
+    'Orthogonal Layer Separation (v2.0): Experience Modes (push motivation) are kept strictly separate from the Scene Dial (Iconic ↔ Balanced ↔ Insider consumer preference, maintained distinctly from DMO dispersion_potential), optional Discovery Interests (e.g. Food & Drink, Art & Culture), and Stay Aesthetics + Soft Exclusions (highlighting or down-ranking stays without erasing legitimate options).',
+  fivePillarSignature: [
+    { pillar: '01 · Sleep & Sound', summary: 'Evening decibel character, double glazing vs street exposure, and quiet bedroom sanctuary reality.' },
+    { pillar: '02 · Design & Light', summary: 'Material palette, natural daylight quality, evening lighting warmth and spatial atmosphere.' },
+    { pillar: '03 · Time-of-Day Shift', summary: 'How a stay, street or local pocket transforms distinctly across Morning, Golden Hour and After Dark.' },
+    { pillar: '04 · Host Vibe', summary: 'Welcome style, service pacing and human warmth — from indie maker banter to concierge discretion.' },
+    { pillar: '05 · Best Time of Day', summary: 'Measured optimal window to visit or experience a spot, paired with honest Love this if / Skip if trade-offs.' },
+  ],
   gatingRule:
-    'Public SEO/GEO vs. Licensed B2B Boundary: AtmosVibe publishes the 6-axis sensory baseline, measured dispersion corridors (standardised with nature_water, food_drink, makers_retail, culture_art), active/silent Canonical Vibe Trend Taxonomy v1.0.0 tags (14 Core DNA + 6 Pulse permanent snake_case IDs including hidden_gems), and headline directional Hype vs. Intent findings publicly. Granular hotel-vs-hotel swap win matrices, CIS conversion funnels, and raw DMO cohort exports remain private for licensed B2B clients.',
+    'Public SEO/GEO vs. Licensed B2B Boundary: AtmosVibe publishes the 6-axis sensory baseline, measured dispersion corridors (standardised with nature_water, food_drink, makers_retail, culture_art), active/silent Canonical Vibe Trend Taxonomy v1.0.0 tags (14 Core DNA + 6 Pulse permanent snake_case IDs including hidden_gems), Canonical Experience Mode Taxonomy v2.0 definitions, and headline directional Hype vs. Intent findings publicly. Granular hotel-vs-hotel swap win matrices, CIS conversion funnels, and raw DMO cohort exports remain private for licensed B2B clients.',
   pillars: [
     {
       id: 'three-score-framework',
@@ -467,16 +485,22 @@ export const ATMOSVIBE_METHODOLOGY_DATA = {
         'Every canonical neighbourhood signature across all 6 London areas publishes a fixed 6-axis environmental profile (Dispersion, Acoustic Calm, Cultural Depth, Evening Peak / Diurnal Rhythm, Design Edge, Spend Ethos on a 0–100 scale), measured off-peak dispersion corridors, diurnal rhythm windows, and permanent snake_case tags from Canonical Vibe Trend Taxonomy v1.0.0 (14 Core DNA + 6 Pulse tags, including hidden_gems / Hidden Gems), alongside explicitly inactive/silent tags to prove objective rigour.',
     },
     {
+      id: 'experience-taxonomy-v2-five-pillar',
+      title: '3. Canonical Experience Mode Taxonomy v2.0 & 5-Pillar Vibe Signatures',
+      summary:
+        'AtmosVibe classifies consumer discovery around 7 Canonical Experience Modes (unwind, awe, play, connect, nostalgia, curiosity, expressive / Style & Scene) separated cleanly from Iconic ↔ Insider preference, Discovery Interests, Stay Aesthetics, and Soft Exclusions — evaluated on-site through our standardised 5-Pillar Vibe Signature (Sleep & Sound, Design & Light, Time-of-Day Shift, Host Vibe, Best Time of Day) plus honest fit trade-offs.',
+    },
+    {
       id: 'eight-level-hierarchy',
-      title: '3. The 8-Level Behavioural Evidence Hierarchy',
+      title: '4. The 8-Level Behavioural Evidence Hierarchy',
       summary:
         'Not all travel signals carry equal truth. AtmosVibe weights behavioural evidence across 8 ascending levels — from Passive Exposure (L1) and Active Search/GEO Discovery (L2) in CAS, through Vibe Match Binary Choices (L3), 6-Slot Swaps (L4), and Explicit Saves (L5) in CVIS, up to Date Selection (L6), Prebook Clicks (L7), and Completed Verified Stays (L8) in CIS.',
     },
     {
       id: 'multi-channel-benchmark',
-      title: '4. Multi-Channel Discoverability Benchmark & Strict Domain Delineation',
+      title: '5. Multi-Channel Discoverability Benchmark & Strict Domain Delineation',
       summary:
-        'AtmosVibe (atmosvibe.io) is the sole canonical Dataset publisher owning sensory evidence, methodology, and independent B2B intelligence. Consumer travel guides, hotel price tables, live bookings, walks, and FAQs live exclusively on TravelVRSE (travelvrse.com), which cites AtmosVibe datasets via Schema.org WebPage.isBasedOn.',
+        'AtmosVibe (atmosvibe.io) is the sole canonical Dataset publisher owning sensory evidence, methodology, and independent B2B intelligence. Consumer travel guides, Non-Touristy Zones, hotel price tables, live bookings, walks, and FAQs live exclusively on TravelVRSE (travelvrse.com), which cites AtmosVibe datasets via Schema.org WebPage.isBasedOn.',
     },
   ],
 };

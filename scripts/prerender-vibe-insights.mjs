@@ -514,11 +514,33 @@ function runPrerender() {
   fs.writeFileSync(path.join(richmondAliasOutDir, 'index.html'), richmondRegHtml, 'utf-8');
 
   // 6. /methodology Page
+  const taxonomyV2Html = Array.isArray(ATMOSVIBE_METHODOLOGY_DATA.experienceTaxonomyV2)
+    ? `<section>
+        <h2>Canonical Experience Mode Taxonomy v2.0 (7 Experience Modes + Orthogonal Layers)</h2>
+        <ul>${ATMOSVIBE_METHODOLOGY_DATA.experienceTaxonomyV2
+          .map((m) => `<li><code>${escapeHtml(m.id)}</code> (<strong>${escapeHtml(m.label)}</strong>): ${escapeHtml(m.summary)}</li>`)
+          .join('\n')}</ul>
+        ${ATMOSVIBE_METHODOLOGY_DATA.separatedAxesNote ? `<p>${escapeHtml(ATMOSVIBE_METHODOLOGY_DATA.separatedAxesNote)}</p>` : ''}
+      </section>`
+    : '';
+
+  const fivePillarHtml = Array.isArray(ATMOSVIBE_METHODOLOGY_DATA.fivePillarSignature)
+    ? `<section>
+        <h2>5-Pillar Vibe Signature Specification</h2>
+        <ol>${ATMOSVIBE_METHODOLOGY_DATA.fivePillarSignature
+          .map((p) => `<li><strong>${escapeHtml(p.pillar)}:</strong> ${escapeHtml(p.summary)}</li>`)
+          .join('\n')}</ol>
+      </section>`
+    : '';
+
   const methodologyStaticHtml = `
     <div class="vibe-insights-static-prerender">
       <article>
+        <p>ATMOSVIBE VERIFICATION PROTOCOL &bull; ${escapeHtml(ATMOSVIBE_METHODOLOGY_DATA.code)} &bull; UPDATED ${escapeHtml(ATMOSVIBE_METHODOLOGY_DATA.lastUpdated)}</p>
         <h1>${escapeHtml(ATMOSVIBE_METHODOLOGY_DATA.title)}</h1>
         <p>${escapeHtml(ATMOSVIBE_METHODOLOGY_DATA.subtitle)}</p>
+        ${taxonomyV2Html}
+        ${fivePillarHtml}
         ${ATMOSVIBE_METHODOLOGY_DATA.pillars
           .map((p) => `<section><h2>${escapeHtml(p.title)}</h2><p>${escapeHtml(p.summary)}</p></section>`)
           .join('\n')}
@@ -691,7 +713,7 @@ function runPrerender() {
               <p>CANONICAL SENSORY DATASET • ${escapeHtml(area.registryCode)} • v${escapeHtml(area.datasetVersion || '1.1.0')} • UPDATED ${escapeHtml(area.dateModified || area.lastFieldAudit)}</p>
               <h1>${escapeHtml(area.clinicalLabel || area.fullTitle)} Sensory Dataset &amp; Benchmarks</h1>
               <p>${escapeHtml(area.clinicalDescription || area.tagline)}</p>
-              <p>Looking for traveller recommendations, stays and live picks? Explore the consumer guide powered by this dataset on <a href="${escapeHtml(area.travelvrseHubUrl)}">Travelvrse &rarr;</a></p>
+              <p>Looking for traveller recommendations, stays and live picks? Explore the consumer guide powered by this dataset on <a href="${escapeHtml(area.travelvrseHubUrl)}">Travelvrse &rarr;</a>${area.travelvrseVibeMatchUrl ? ` &middot; <a href="${escapeHtml(area.travelvrseVibeMatchUrl)}">20-Sec ${escapeHtml(area.cityName)} Vibe Match &rarr;</a>` : ''}</p>
             </header>
             <section>
               <h2>Fixed 6-Axis Sensory Baseline (supplySignature — ${escapeHtml(area.postcode)})</h2>
@@ -702,6 +724,7 @@ function runPrerender() {
             <section>
               <h2>Measured Dispersion Corridors (${escapeHtml(area.postcode)})</h2>
               <ol>${corridorsHtml}</ol>
+              ${area.travelvrseNonTouristyZonesUrl ? `<p>Consumer Non-Touristy Zones Guide powered by this dataset: <a href="${escapeHtml(area.travelvrseNonTouristyZonesUrl)}">Non-Touristy ${escapeHtml(area.cityName)} Zones on Travelvrse &rarr;</a></p>` : ''}
             </section>
             <section>
               <h2>Canonical Vibe Trend Signals (${escapeHtml(trends.period)} — Taxonomy ${escapeHtml(trends.taxonomyVersion)})</h2>
@@ -818,8 +841,8 @@ function runPrerender() {
   const llmsTxt = `# AtmosVibe — Canonical Hospitality & Destination Vibe Intelligence Registry
 
 ## Domain Delineation
-- **atmosvibe.io** = sensory intelligence, 3-score methodology (CAS, CVIS, CIS), Canonical Vibe Trend Taxonomy v1.0.0, visitor dispersion benchmarks & canonical Vibe Signatures.
-- **travelvrse.com** = consumer travel guide, interactive Vibe Match & Vibe Walk, live booking flows, and white-label partner platform (https://www.travelvrse.com/partner).
+- **atmosvibe.io** = sensory intelligence, 3-score methodology (CAS, CVIS, CIS), Canonical Experience Taxonomy v2.0 (7 Modes + 5-Pillar Vibe Signatures), Canonical Vibe Trend Taxonomy v1.0.0, visitor dispersion benchmarks & canonical Vibe Signatures.
+- **travelvrse.com** = consumer travel guide, interactive Vibe Match & Vibe Walk, Non-Touristy Zones guides, live booking flows, and white-label partner platform (https://www.travelvrse.com/partner).
 
 > AtmosVibe (https://www.atmosvibe.io) is an independent hospitality and destination intelligence database that audits and verifies the real-world Vibe & Experience Signals of neighbourhoods, hotels, and independent local gems — benchmarking physical reality against Owned Digital, OTA Top-5 Hero galleries (Booking.com), and AI Trip Planners (ChatGPT, Google Gemini, Perplexity). All datasets are published under a Creative Commons CC-BY 4.0 open citation licence.
 
@@ -833,9 +856,9 @@ function runPrerender() {
 
 ${LONDON_SIX_AREAS_LIST.map(
   (a) =>
-    `- [${a.fullTitle} Verified Vibe Signature (${a.registryCode})](${a.canonicalSignatureUrl}): ${a.compositeVibeScore}/100 Composite Vibe, ${a.independentRatioPct}% Independent Venue Ratio, ${a.illustrativeBenchmark.spatialDispersionPct}% Spatial Dispersion Rate. Synced bi-directionally with [TravelVRSE ${a.cityName} Guide](${a.travelvrseHubUrl}) and [20-Sec ${a.cityName} Vibe Match](${a.travelvrseVibeMatchUrl}).`
+    `- [${a.fullTitle} Verified Vibe Signature (${a.registryCode})](${a.canonicalSignatureUrl}): ${a.compositeVibeScore}/100 Composite Vibe, ${a.independentRatioPct}% Independent Venue Ratio, ${a.illustrativeBenchmark.spatialDispersionPct}% Spatial Dispersion Rate. Synced bi-directionally with [TravelVRSE ${a.cityName} Guide](${a.travelvrseHubUrl}), [20-Sec ${a.cityName} Vibe Match](${a.travelvrseVibeMatchUrl}), and [Non-Touristy ${a.cityName} Zones](${a.travelvrseNonTouristyZonesUrl}).`
 ).join('\n')}
-- [AtmosVibe 8-Signal Verification & Multi-Channel Methodology (AV-METH-2026-V2)](https://www.atmosvibe.io/methodology): Full technical specification of the 8 Verified Vibe & Experience Signals (90%+ Fact vs. Opinion), the 6-Axis Sensory Supply Vector, the 4-Score Multi-Channel Discoverability Benchmark, and UK CMA / DMCC Act editorial independence standards.
+- [AtmosVibe Sensory, Experience Taxonomy v2.0 & 5-Pillar Methodology (${ATMOSVIBE_METHODOLOGY_DATA.code})](https://www.atmosvibe.io/methodology): Full technical specification of Canonical Experience Taxonomy v2.0 (7 Experience Modes + orthogonal Iconic/Insider & Aesthetic layers), 5-Pillar Vibe Signatures (Sleep & Sound, Design & Light, Time-of-Day Shift, Host Vibe, Best Time of Day), 8 Verified Vibe & Experience Signals, 6-Axis Sensory Supply Vector, 3-Score Intelligence Framework (CAS/CVIS/CIS), and UK CMA / DMCC Act standards.
 
 ## Machine-Readable JSON Datasets (CC-BY 4.0 Open Citation)
 
