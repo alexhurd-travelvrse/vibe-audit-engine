@@ -827,7 +827,7 @@ function runPrerender() {
       baseHtml,
       title: pageTitle,
       description: pageDescription,
-      canonicalUrl: area.canonicalSignatureUrl,
+      canonicalUrl: `https://www.atmosvibe.io/signatures/london/${area.slug}`,
       jsonLdObject: buildLondonAreaSignatureJsonLd(area.slug),
       staticRootHtml: areaStaticHtml,
     });
