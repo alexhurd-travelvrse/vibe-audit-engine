@@ -16,6 +16,7 @@ import TermsPage from './pages/TermsPage';
 import CookiePolicyPage from './pages/CookiePolicyPage';
 import CookieConsentBanner from './components/CookieConsentBanner';
 import VibeApiDemoPage from './pages/VibeApiDemoPage';
+import VibeApiPage from './pages/VibeApiPage';
 import WtmMobileDeckPage from './pages/WtmMobileDeckPage';
 import VibeInsightsPage from './pages/VibeInsightsPage';
 import LocalDestinationStudyPage from './pages/LocalDestinationStudyPage';
@@ -257,6 +258,13 @@ const MethodologyRoutePage = () => (
   </Layout>
 );
 
+const VibeApiRoutePage = () => (
+  <Layout>
+    <VibeApiPage />
+    <Footer />
+  </Layout>
+);
+
 const App = () => {
   return (
     <HelmetProvider>
@@ -285,7 +293,7 @@ const App = () => {
           <Route path="/notrack" element={<IgnoreAnalyticsPage />} />
           <Route path="/audit" element={<B2BLeadGenOnboarding initialStep="input" />} />
           <Route path="/vibe-audit" element={<B2BLeadGenOnboarding initialStep="input" />} />
-          <Route path="/vibe-api" element={<VibeApiDemoPage />} />
+          <Route path="/vibe-api" element={<VibeApiRoutePage />} />
           <Route path="/vibe-api/travel-curious" element={<VibeApiDemoPage />} />
           <Route path="/wtm" element={<WtmMobileDeckPage />} />
           <Route path="/pocket" element={<WtmMobileDeckPage />} />

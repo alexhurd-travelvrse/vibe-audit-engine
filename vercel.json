@@ -36,6 +36,7 @@
     { "source": "/signatures/london/soho", "destination": "/signatures/london/soho/index.html" },
     { "source": "/signatures/london/shoreditch", "destination": "/signatures/london/shoreditch/index.html" },
     { "source": "/methodology", "destination": "/methodology/index.html" },
+    { "source": "/vibe-api", "destination": "/vibe-api/index.html" },
     { "source": "/research/london-boutique-ota-gap", "destination": "/vibe-insights/london-boutique-ota-gap/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
@@ -56,7 +57,7 @@
       ]
     },
     {
-      "source": "/(creator-portal|creator|marketplace|barcelona|vibe-api|ignore-me|notrack)",
+      "source": "/(creator-portal|creator|marketplace|barcelona|vibe-api/travel-curious|ignore-me|notrack)",
       "headers": [
         {
           "key": "X-Robots-Tag",

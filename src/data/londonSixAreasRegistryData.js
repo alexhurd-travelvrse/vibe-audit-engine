@@ -37,7 +37,7 @@ export const LONDON_SIX_AREAS_REGISTRY = {
     datasetVersion: '1.1.0',
     taxonomyVersion: '1.0.0',
     datePublished: '2026-11-26',
-    dateModified: '2026-12-10',
+    dateModified: '2026-12-17',
     temporalCoverage: '2026-12',
     cityName: 'South Bank',
     fullTitle: 'South Bank, London (SE1)',
@@ -50,7 +50,7 @@ export const LONDON_SIX_AREAS_REGISTRY = {
     geo: { latitude: 51.5074, longitude: -0.1065 },
     badge: 'RIVERFRONT CULTURE',
     seasonLabel: 'DEC 2026 • Taxonomy v1.0.0',
-    lastFieldAudit: '2026-12-10',
+    lastFieldAudit: '2026-12-17',
     compositeVibeScore: SOUTH_BANK_DESTINATION_SIGNATURE.compositeVibeScore,
     walkabilityScore: SOUTH_BANK_DESTINATION_SIGNATURE.walkabilityScore,
     independentRatioPct: SOUTH_BANK_DESTINATION_SIGNATURE.independentGemRatioPct,
@@ -95,6 +95,76 @@ export const LONDON_SIX_AREAS_REGISTRY = {
       { id: 'lower-marsh', name: 'Lower Marsh Market & Independent Cafés', walkFromPeak: '5 min inland (400m)', category: 'food_drink' },
       { id: 'leake-street', name: 'Leake Street Arches & Graffiti Tunnel', walkFromPeak: '6 min inland (480m)', category: 'culture_art' },
       { id: 'bfi-mediatheque', name: 'BFI Mediatheque Free Archival Film Booths', walkFromPeak: '3 min walk (280m)', category: 'culture_art' },
+    ],
+    modelCFieldRecords: [
+      {
+        sceneId: 'sea-containers-lobby',
+        venueName: 'Sea Containers London (Nautical Lobby)',
+        realVibe: {
+          title: 'Tom Dixon Copper Hull & Morning Atrium',
+          note: 'Monolithic curved copper ship hull glowing under warm amber pendants — calmest for morning espresso before 09:30 before pre-theatre buzz builds 17:30–20:00.',
+        },
+        honestCatch: {
+          title: 'Floors 7–10 Noise Rule',
+          note: "Request a River View room on floors 7–10 — high above Queen's Walk foot traffic and safely below 12th Knot rooftop bass on floor 12 (skip if you want quiet townhouse hush).",
+        },
+        localGem: {
+          title: 'Riverside Door Shortcut',
+          note: "Exit via the riverfront doors (not Upper Ground) — 90 seconds west to independent craft makers at Gabriel's Wharf and 4 mins east to Tate Modern without crossing a single road.",
+          linkedPlaceId: 'gabriels-wharf',
+        },
+      },
+      {
+        sceneId: 'sea-containers-agua-spa',
+        venueName: 'Sea Containers London (Agua Spa Sanctuary)',
+        realVibe: {
+          title: 'Calmest Sanctuary Window',
+          note: 'Subterranean beneath the lobby buzz with curvilinear white stone and raindrop glass — weekday mornings (09:30–11:30) are the quietest slot for steam rooms and relaxation pods.',
+        },
+        honestCatch: {
+          title: 'Treatment Sanctuary, Not Pool Club',
+          note: 'Compact subterranean treatment sanctuary without a lap pool; reserve Friday and Saturday treatments 7–10 days ahead to avoid peak weekend waiting lists.',
+        },
+        localGem: {
+          title: 'Post-Spa Walk to Waterloo Book Market',
+          note: 'Step straight out along Queen’s Walk under Waterloo Bridge (4 mins west) to browse second-hand prints, vinyl and quiet riverside reading benches.',
+          linkedPlaceId: 'waterloo-book-market',
+        },
+      },
+      {
+        sceneId: 'tate-modern',
+        venueName: 'Tate Modern, Bankside (Turbine Hall)',
+        realVibe: {
+          title: 'Scale Without Tour Crowds',
+          note: 'Monumental 1947 brick cathedral of industry converted into free modern art — arrive 10:00–11:00 weekdays for echoing Turbine Hall scale, or Fri/Sat lates as dusk lights Millennium Bridge.',
+        },
+        honestCatch: {
+          title: 'Blavatnik South Entrance Shortcut',
+          note: 'Main riverfront ramp bottlenecks every weekend afternoon — skip the queue by entering via the Blavatnik south doors on Sumner Street straight into the Turbine Hall and Level 10 view.',
+        },
+        localGem: {
+          title: "Skip the Café Queue → Gabriel's Wharf",
+          note: "Skip the main gallery café queues — walk 4 minutes west along traffic-free Queen's Walk for independent espresso, ceramics studios and river tables at Gabriel's Wharf.",
+          linkedPlaceId: 'gabriels-wharf',
+        },
+      },
+      {
+        sceneId: 'leake-street',
+        venueName: 'Leake Street Graffiti Tunnel (Leake Street Arches)',
+        realVibe: {
+          title: 'Catch Live Mural Artists Painting',
+          note: 'A 300-metre legal Victorian railway tunnel where muralists prime and paint daily (Banksy Cans Festival 2008 heritage) — weekday mornings 09:30–11:30 bring active artists and clean sightlines.',
+        },
+        honestCatch: {
+          title: 'Raw Aerosol Day → Arch Bars Night',
+          note: 'Expect damp stone echo and fresh spray-paint scent while artists work; after 18:00 the arches pivot to noisy late-night bars and board-game hangouts (skip if you want clean-air calm).',
+        },
+        localGem: {
+          title: 'Exit via Addington St into Lower Marsh',
+          note: 'Skip doubling back toward London Eye crowds — exit the Addington Street end under Waterloo straight into Lower Marsh for independent cafés, street-food stalls and bookshop coffee.',
+          linkedPlaceId: 'lower-marsh',
+        },
+      },
     ],
     vibeTrends: {
       period: 'DEC 2026',
@@ -249,7 +319,7 @@ export const LONDON_SIX_AREAS_REGISTRY = {
     datasetVersion: '1.1.0',
     taxonomyVersion: '1.0.0',
     datePublished: '2026-11-30',
-    dateModified: '2026-12-10',
+    dateModified: '2026-12-17',
     temporalCoverage: '2026-12',
     cityName: 'Richmond',
     fullTitle: 'Richmond, London (TW9)',
@@ -262,7 +332,7 @@ export const LONDON_SIX_AREAS_REGISTRY = {
     geo: { latitude: 51.4613, longitude: -0.3037 },
     badge: 'RIVERSIDE VILLAGE',
     seasonLabel: 'DEC 2026 • Taxonomy v1.0.0',
-    lastFieldAudit: '2026-12-10',
+    lastFieldAudit: '2026-12-17',
     compositeVibeScore: 94.2,
     walkabilityScore: 96.4,
     independentRatioPct: 82,
@@ -322,6 +392,18 @@ export const LONDON_SIX_AREAS_REGISTRY = {
         category: 'food_drink',
       },
       {
+        id: 'richmond-green-tw9',
+        name: 'Richmond Green & Maids of Honour Row',
+        walkFromPeak: '2 min off George Street · 12 flat acres of conservation turf & 1724 Georgian rows; 4 min south via Old Palace Lane to Thames towpath',
+        category: 'nature_water',
+      },
+      {
+        id: 'brewers-lane-richmond-tw9',
+        name: 'Brewers Lane Independent Passage',
+        walkFromPeak: '1 min traffic-free Yorkstone cut-through between George Street & The Green (quieter sibling passage to Paved Court)',
+        category: 'makers_retail',
+      },
+      {
         id: 'paved-court',
         name: 'Paved Court & Brewers Lane',
         walkFromPeak: '2 min off George Street independent retail & bookshops',
@@ -332,6 +414,93 @@ export const LONDON_SIX_AREAS_REGISTRY = {
         name: 'Petersham Meadows & Nurseries Path',
         walkFromPeak: '15 min flat towpath walk',
         category: 'nature_water',
+      },
+    ],
+    modelCFieldRecords: [
+      {
+        sceneId: 'richmond-coach-and-horses',
+        venueName: 'The Coach & Horses, 29 The Green (North Green)',
+        realVibe: {
+          title: 'North Green Timber Tables & Cask Ales',
+          note: 'Sitting 60 metres across the grass from the tourist selfie pinch-point, it keeps warm timber tables, crisp local cellar ales and genuine TW9 regulars.',
+        },
+        honestCatch: {
+          title: '15:00–18:00 Best Before Match Crowds',
+          note: 'Compact heritage corner pub that fills shoulder-to-shoulder on Twickenham rugby afternoons and Sunday roast lunchtimes — arrive 15:00–18:00 mid-week for quiet fireside seats.',
+        },
+        localGem: {
+          title: '90s Flagstone Alley into Brewers Lane',
+          note: 'Cut south across the east edge of the Green straight into Brewers Lane — a traffic-free Yorkstone passage with independent chocolatiers and artisan espresso.',
+          linkedPlaceId: 'brewers-lane-richmond-tw9',
+        },
+      },
+      {
+        sceneId: 'richmond-paved-court',
+        venueName: 'Paved Court Independent Passage (Georgian Alley)',
+        realVibe: {
+          title: '3.5m Georgian Corridor of Indie Shops',
+          note: 'Traffic-free 18th-century passageway linking George Street to Richmond Green, packed with independent bookshops, vintage watchmakers, florists and small cafés.',
+        },
+        honestCatch: {
+          title: 'Midday Tripod Crowds → Go 09:15–10:45',
+          note: 'Fills fast with photo groups between 12:00 and 15:30 right outside the famous doorway — browse between 09:15 and 10:45 as shutters lift for unhurried flagstones.',
+        },
+        localGem: {
+          title: 'Quieter Sibling Cut-Through: Brewers Lane',
+          note: 'One minute north runs parallel Brewers Lane — identical Yorkstone paving, hanging cottage lanterns and chocolatiers with almost zero tour-group footfall.',
+          linkedPlaceId: 'brewers-lane-richmond-tw9',
+        },
+      },
+      {
+        sceneId: 'richmond-brewers-lane',
+        venueName: 'Brewers Lane Independent Passage (brewers-lane-richmond-tw9)',
+        realVibe: {
+          title: 'Heritage Flagstones Opening onto The Green',
+          note: 'Bow-fronted cottage shopfronts, overhead string lanterns and artisan chocolatiers screening out George Street delivery traffic as you walk out onto Richmond Green.',
+        },
+        honestCatch: {
+          title: 'Compact Footway (Best 09:30–11:15)',
+          note: 'Narrow historic pinch-way without pavement cafés — use it for morning pastry pickups (09:30–11:15) and skip rolling heavy station suitcases down the flagstone steps.',
+        },
+        localGem: {
+          title: 'Emerge North onto The Coach & Horses',
+          note: 'Follow the flagstones out to the edge of The Green and bear left along the lime trees straight to The Coach & Horses for local cask ales away from central queues.',
+          linkedPlaceId: 'coach-and-horses-tw9',
+        },
+      },
+      {
+        sceneId: 'richmond-green',
+        venueName: 'Richmond Green & Maids of Honour Row (richmond-green-tw9)',
+        realVibe: {
+          title: '12 Acres of Turf & 1724 Brick Terraces',
+          note: 'Expansive village cricket turf bordered by Maids of Honour Row (1724) and Old Palace Yard — dusk light hits the red brickwork while buses stay hidden on George Street.',
+        },
+        honestCatch: {
+          title: 'No Covered Seating on the Turf',
+          note: 'Zero indoor cafés or rain cover directly on the open grass — pick up takeaway pastries on Brewers Lane beforehand, and expect damp lawn borders after rain.',
+        },
+        localGem: {
+          title: 'Step to North Corner Coach & Horses',
+          note: 'Walk diagonally to 29 The Green for timber booths and local pours away from Paved Court queues — or slip down Old Palace Lane at the southwest corner to reach the Thames in 4 mins.',
+          linkedPlaceId: 'coach-and-horses-tw9',
+        },
+      },
+      {
+        sceneId: 'richmond-thames-towpath',
+        venueName: 'Thames Path to Petersham Meadows',
+        realVibe: {
+          title: 'Flat Riverside Path into Grazing Meadows',
+          note: 'Within 400 metres south of Richmond Bridge, pub music drops away to rowing sculls, weeping willows and the completely flat approach into Petersham Nurseries.',
+        },
+        honestCatch: {
+          title: 'Skip the Richmond Bridge Picnic Pinch-Point',
+          note: 'The first 250m under Richmond Bridge packs weekend brunch queues onto narrow steps; keep walking south past Buccleuch Gardens for open towpath space (watch tidal high-water puddles in winter).',
+        },
+        localGem: {
+          title: 'Climb Nightingale Lane to Terrace Gardens',
+          note: 'Turn left off the towpath beside The Petersham up Nightingale Lane to reach England’s only Act of Parliament protected view at golden hour (15:30–17:00).',
+          linkedPlaceId: 'terrace-gardens-tw9',
+        },
       },
     ],
     vibeTrends: {

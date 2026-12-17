@@ -437,6 +437,82 @@ export default function LondonAreaSignaturePage({ forcedSlug }) {
                 ))}
               </div>
 
+              {/* Field-Checked Model C Sensory Records (REAL VIBE · HONEST CATCH · LOCAL GEM) */}
+              {Array.isArray(area.modelCFieldRecords) && area.modelCFieldRecords.length > 0 && (
+                <div style={{ marginTop: '1.75rem' }}>
+                  <div
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.08em',
+                      color: '#34d399',
+                      marginBottom: '0.75rem',
+                    }}
+                  >
+                    Field-Checked Model C Sensory Records (REAL VIBE · HONEST CATCH · LOCAL GEM — {area.modelCFieldRecords.length} Scenes):
+                  </div>
+                  <div style={{ display: 'grid', gap: '0.9rem' }}>
+                    {area.modelCFieldRecords.map((rec) => (
+                      <div
+                        key={rec.sceneId}
+                        className="vi-diag-panel"
+                        style={{ padding: '1.1rem 1.25rem', border: '1px solid rgba(255, 255, 255, 0.1)' }}
+                      >
+                        <div
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            flexWrap: 'wrap',
+                            gap: '8px',
+                            marginBottom: '0.65rem',
+                          }}
+                        >
+                          <h3 style={{ fontSize: '0.98rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+                            {rec.venueName}
+                          </h3>
+                          <code style={{ fontSize: '11px', color: '#94a3b8' }}>{rec.sceneId}</code>
+                        </div>
+                        <div
+                          style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+                            gap: '0.75rem',
+                            fontSize: '0.8rem',
+                            lineHeight: 1.5,
+                          }}
+                        >
+                          <div style={{ padding: '0.65rem 0.8rem', borderRadius: '10px', background: 'rgba(245, 158, 11, 0.08)', border: '1px solid rgba(245, 158, 11, 0.25)' }}>
+                            <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#fbbf24', marginBottom: '3px' }}>
+                              REAL VIBE · {rec.realVibe.title}
+                            </div>
+                            <div style={{ color: '#e2e8f0' }}>{rec.realVibe.note}</div>
+                          </div>
+                          <div style={{ padding: '0.65rem 0.8rem', borderRadius: '10px', background: 'rgba(0, 229, 255, 0.07)', border: '1px solid rgba(0, 229, 255, 0.25)' }}>
+                            <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#00e5ff', marginBottom: '3px' }}>
+                              HONEST CATCH · {rec.honestCatch.title}
+                            </div>
+                            <div style={{ color: '#e2e8f0' }}>{rec.honestCatch.note}</div>
+                          </div>
+                          <div style={{ padding: '0.65rem 0.8rem', borderRadius: '10px', background: 'rgba(168, 85, 247, 0.08)', border: '1px solid rgba(168, 85, 247, 0.28)' }}>
+                            <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#c084fc', marginBottom: '3px' }}>
+                              LOCAL GEM · {rec.localGem.title}
+                            </div>
+                            <div style={{ color: '#e2e8f0' }}>{rec.localGem.note}</div>
+                            {rec.localGem.linkedPlaceId && (
+                              <div style={{ marginTop: '4px', fontSize: '11px', color: '#94a3b8' }}>
+                                Linked Place ID: <code>{rec.localGem.linkedPlaceId}</code>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {area.travelvrseNonTouristyZonesUrl && (
                 <div
                   style={{

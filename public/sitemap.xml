@@ -44,13 +44,13 @@
   </url>
   <url>
     <loc>https://www.atmosvibe.io/signatures/london/south-bank</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.atmosvibe.io/signatures/london/richmond</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -74,6 +74,12 @@
   </url>
   <url>
     <loc>https://www.atmosvibe.io/signatures/london/shoreditch</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.atmosvibe.io/vibe-api</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>

@@ -681,9 +681,19 @@ function runPrerender() {
       const corridorsHtml = area.dispersionCorridors
         .map(
           (c) =>
-            `<li><strong>${escapeHtml(c.name)}</strong> — ${escapeHtml(c.walkFromPeak)} (<code>${escapeHtml(c.category)}</code>)</li>`
+            `<li><strong>${escapeHtml(c.name)}</strong> (<code>${escapeHtml(c.id)}</code>) — ${escapeHtml(c.walkFromPeak)} (<code>${escapeHtml(c.category)}</code>)</li>`
         )
         .join('\n');
+
+      const modelCHtml =
+        Array.isArray(area.modelCFieldRecords) && area.modelCFieldRecords.length > 0
+          ? `<section><h2>Field-Checked Model C Sensory Records (REAL VIBE · HONEST CATCH · LOCAL GEM)</h2>${area.modelCFieldRecords
+              .map(
+                (rec) =>
+                  `<article><h3>${escapeHtml(rec.venueName)} (<code>${escapeHtml(rec.sceneId)}</code>)</h3><ul><li><strong>REAL VIBE (${escapeHtml(rec.realVibe.title)}):</strong> ${escapeHtml(rec.realVibe.note)}</li><li><strong>HONEST CATCH (${escapeHtml(rec.honestCatch.title)}):</strong> ${escapeHtml(rec.honestCatch.note)}</li><li><strong>LOCAL GEM (${escapeHtml(rec.localGem.title)}):</strong> ${escapeHtml(rec.localGem.note)}${rec.localGem.linkedPlaceId ? ` (Linked Place ID: <code>${escapeHtml(rec.localGem.linkedPlaceId)}</code>)` : ''}</li></ul></article>`
+              )
+              .join('\n')}</section>`
+          : '';
 
       const pulseHtml = trends.activePulse
         .map(
@@ -726,6 +736,7 @@ function runPrerender() {
               <ol>${corridorsHtml}</ol>
               ${area.travelvrseNonTouristyZonesUrl ? `<p>Consumer Non-Touristy Zones Guide powered by this dataset: <a href="${escapeHtml(area.travelvrseNonTouristyZonesUrl)}">Non-Touristy ${escapeHtml(area.cityName)} Zones on Travelvrse &rarr;</a></p>` : ''}
             </section>
+            ${modelCHtml}
             <section>
               <h2>Canonical Vibe Trend Signals (${escapeHtml(trends.period)} — Taxonomy ${escapeHtml(trends.taxonomyVersion)})</h2>
               ${casModelHtml}
@@ -836,6 +847,95 @@ function runPrerender() {
     fs.mkdirSync(sigOutDir, { recursive: true });
     fs.writeFileSync(path.join(sigOutDir, 'index.html'), sigPageHtml, 'utf-8');
   }
+
+  // 7C. Pre-render Public B2B Vibe API & Travelvrse Case Study Page (/vibe-api)
+  const vibeApiFaqs = [
+    {
+      q: 'Why do travel brands need local vibe and experiences data if they already have star ratings and guest reviews?',
+      a: 'Star ratings and hotel reviews describe the room, not the street outside. In our December 2026 audit across six London neighbourhoods, the top local area pull averaged 84 out of 100 across UK search, AI recommendations, editorial press and social video, while hotel and stay attention averaged just 12 out of 100.',
+    },
+    {
+      q: 'How can an OTA or booking platform use the Vibe API to improve conversion?',
+      a: 'OTAs and booking engines can ingest AtmosVibe 6-axis sensory baselines, active seasonal Pulse tags and timed walking corridors directly onto search and property pages to match travellers to the neighbourhood feel they want.',
+    },
+    {
+      q: 'How do DMOs and Business Improvement Districts use AtmosVibe data for visitor dispersion?',
+      a: 'DMOs use AtmosVibe to map measured walking corridors off congested headline landmarks paired with quiet time-of-day windows and live Hype-vs-Intent testing, turning dispersion into machine-readable data.',
+    },
+    {
+      q: 'How do hotel groups leverage local vibe data without losing their brand voice?',
+      a: 'In our London 10 boutique hotel audit, properties scored 88.4/100 marketing their own internal rooms and bars online, but dropped to 45.5/100 on local neighbourhood storytelling. AtmosVibe provides verified local corridors, diurnal windows and seasonal demand signals that plug into a hotel group’s own brand design.',
+    },
+    {
+      q: 'What is the difference between CAS, CVIS and CIS, and how is data compliance handled?',
+      a: 'CAS measures 4-pillar external Cultural Attention (Google UK Search 30%, Gemini GEO 30%, UK Editorial RSS 20%, Social Pulse 20% — excluding Spotify analytics and Reddit); CVIS captures first-party anonymised preference choices, swaps and saves; CIS tracks time-qualified commercial intent.',
+    },
+    {
+      q: 'Will AtmosVibe compete with licensees on consumer Google searches?',
+      a: 'No. AtmosVibe operates strictly as a clinical B2B sensory dataset and benchmark authority. Licensees like Travelvrse own 100% of consumer search positioning, UX and booking revenue while citing AtmosVibe datasets via Schema.org WebPage.isBasedOn.',
+    },
+  ];
+
+  const vibeApiJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': 'https://www.atmosvibe.io/vibe-api',
+        name: 'AtmosVibe Vibe API & Travelvrse Case Study | B2B Local Vibe & Experiences Data',
+        description:
+          'License structured local vibe, sensory baselines, timed dispersion corridors and 4-pillar Cultural Attention data. See how Travelvrse powers Vibe Match and Vibe Walk on the AtmosVibe API.',
+        url: 'https://www.atmosvibe.io/vibe-api',
+        publisher: { '@id': 'https://atmosvibe.io/#organization' },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': 'https://www.atmosvibe.io/vibe-api#faq',
+        mainEntity: vibeApiFaqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      },
+    ],
+  };
+
+  const vibeApiStaticHtml = `
+    <div class="vibe-insights-static-prerender">
+      <article>
+        <header>
+          <p>ATMOSVIBE B2B VIBE API • SENSORY DATASETS &amp; LOCAL EXPERIENCES INTELLIGENCE</p>
+          <h1>Put Structured Local Vibe &amp; Experiences Data Inside Your Travel Product</h1>
+          <p>Across 6 audited London neighbourhoods, top local area attention averages 84/100 while hotel and stay attention averages 12/100. AtmosVibe licenses verified sensory baselines, timed dispersion corridors and 4-pillar Cultural Attention signals for OTAs, hotel groups, DMOs and travel apps.</p>
+        </header>
+        <section>
+          <h2>Reference Case Study: How Travelvrse Powers Vibe Match &amp; Vibe Walk on the AtmosVibe API</h2>
+          <h3>Vibe Match (Pre-Stay Preference Engine)</h3>
+          <p>Consumes AtmosVibe 6-Axis Sensory Baselines and Canonical Vibe Trend Taxonomy v1.0.0 (14 Core DNA + 6 Pulse tags) to run 20-second binary trade-offs (Beats 01–04) and 6-slot swaps, generating first-party Confirmed Vibe Intent (CVIS).</p>
+          <h3>Vibe Walk (Street-Level Dispersion Engine)</h3>
+          <p>Consumes AtmosVibe Measured Dispersion Corridors (60m across Richmond Green to The Coach &amp; Horses, 6 min east of Borough Market to Bermondsey Street and White Cube, 2 min inland off South Bank to Gabriel’s Wharf) and Day-to-Night Diurnal Rhythm windows.</p>
+        </section>
+        <section>
+          <h2>B2B Executive Q&amp;A: How Travel Brands Leverage Local Vibe &amp; Experiences Data</h2>
+          ${vibeApiFaqs.map((f) => `<article><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></article>`).join('\n')}
+        </section>
+      </article>
+    </div>
+  `.trim();
+
+  const vibeApiPageHtml = injectRoutePage({
+    baseHtml,
+    title: 'Vibe API & Travelvrse Case Study | AtmosVibe B2B Sensory Data',
+    description:
+      'License structured local vibe, sensory baselines, timed dispersion corridors and 4-pillar Cultural Attention data. See how Travelvrse powers Vibe Match and Vibe Walk on the AtmosVibe API.',
+    canonicalUrl: 'https://www.atmosvibe.io/vibe-api',
+    jsonLdObject: vibeApiJsonLd,
+    staticRootHtml: vibeApiStaticHtml,
+  });
+
+  const vibeApiOutDir = path.join(distDir, 'vibe-api');
+  fs.mkdirSync(vibeApiOutDir, { recursive: true });
+  fs.writeFileSync(path.join(vibeApiOutDir, 'index.html'), vibeApiPageHtml, 'utf-8');
 
   // 8. Generate /llms.txt and /llms-full.txt for AI Search Crawlers (Perplexity, ChatGPT Search, Claude, Gemini)
   const llmsTxt = `# AtmosVibe — Canonical Hospitality & Destination Vibe Intelligence Registry
