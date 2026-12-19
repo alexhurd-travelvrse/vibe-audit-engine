@@ -16,6 +16,13 @@ import {
   SOUTH_BANK_HOTEL_SIGNATURES,
   SOUTH_BANK_LOCAL_GEM_SIGNATURES,
 } from './southBankRegistryData.js';
+import {
+  LONDON_PARITY_TOTALS,
+  LONDON_PARITY_STAYS_BY_SLUG,
+  LONDON_PARITY_GEMS_BY_SLUG,
+} from './londonParityStaysAndGems.js';
+
+export { LONDON_PARITY_TOTALS };
 
 export const ATMOSVIBE_ORIGIN = 'https://www.atmosvibe.io';
 export const TRAVELVRSE_ORIGIN = 'https://www.travelvrse.com';
@@ -1646,6 +1653,19 @@ export const LONDON_SIX_AREAS_REGISTRY = {
     },
   },
 };
+
+// Apply 1:1 parity sync (2026-12-19, schema atmosvibe.intent.v1): 36 verified stays & 40 verified local gems
+for (const [slug, area] of Object.entries(LONDON_SIX_AREAS_REGISTRY)) {
+  if (LONDON_PARITY_STAYS_BY_SLUG[slug]) {
+    area.stays = LONDON_PARITY_STAYS_BY_SLUG[slug];
+  }
+  if (LONDON_PARITY_GEMS_BY_SLUG[slug]) {
+    area.gems = LONDON_PARITY_GEMS_BY_SLUG[slug];
+  }
+  area.dateModified = LONDON_PARITY_TOTALS.refreshed;
+  area.lastFieldAudit = LONDON_PARITY_TOTALS.refreshed;
+  area.schemaVersion = LONDON_PARITY_TOTALS.schema;
+}
 
 export const LONDON_SIX_AREAS_LIST = Object.values(LONDON_SIX_AREAS_REGISTRY);
 

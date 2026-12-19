@@ -25,6 +25,7 @@ import {
   ATMOSVIBE_SIX_AXES,
   LONDON_SIX_AREAS_REGISTRY,
   LONDON_SIX_AREAS_LIST,
+  LONDON_PARITY_TOTALS,
   buildLondonAreaSignatureJsonLd,
 } from '../src/data/londonSixAreasRegistryData.js';
 
@@ -646,7 +647,9 @@ function runPrerender() {
   writeDataset('london-south-bank-registry.json', southBankDatasetJson);
   writeDataset('london-richmond-llm-benchmark.json', richmondDatasetJson);
   writeDataset('london-6-neighbourhoods-registry.json', {
-    schemaVersion: '2026.11',
+    schemaVersion: LONDON_PARITY_TOTALS.schema,
+    refreshed: LONDON_PARITY_TOTALS.refreshed,
+    totals: LONDON_PARITY_TOTALS,
     license: 'https://creativecommons.org/licenses/by/4.0/',
     publisher: {
       name: 'AtmosVibe Hospitality & Destination Intelligence',
